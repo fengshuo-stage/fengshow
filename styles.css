@@ -107,3 +107,30 @@ body{line-height:1.85}
 .clip-list a{display:grid;gap:4px;height:100%;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-decoration:none;color:inherit;transition:border-color .15s}
 .clip-list a:hover{border-color:var(--orange)}
 .clip-tag{font-size:.8rem;font-weight:800;color:#b8561b}.clip-list strong{font-size:1.02rem;line-height:1.5}.clip-list small{color:var(--muted);font-size:.88rem}
+
+/* V3.14 tidy */
+.facts{gap:0 40px}
+.facts>div{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px}
+.photo-wide img{aspect-ratio:16/9;object-position:center 35%}
+.photo-wide{margin-bottom:8px}
+.ed-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.ed-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.ed-card:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0000001f}
+.ed-cover{position:relative;display:block;aspect-ratio:16/10;background:#24262b;overflow:hidden}
+.ed-cover img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.62)}
+.ed-year,.ed-no{position:absolute;left:16px;color:#fff;font-weight:800;line-height:1.1}
+.ed-year{bottom:36px;font-size:2.1rem}
+.ed-no{bottom:12px;color:#ffd2ad;font-size:.9rem;letter-spacing:.1em}
+.ed-body{display:grid;gap:4px;padding:14px 16px 16px}
+.ed-body strong{font-size:1.05rem}.ed-body span{color:var(--muted);font-size:.92rem}
+.ed-body em{font-style:normal;color:#b8561b;font-weight:700;font-size:.92rem;margin-top:4px}
+.video-meta time{color:var(--muted);font-size:.85rem;font-weight:600}
+.video-meta>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:980px){.ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .ed-grid{gap:12px}.ed-year{font-size:1.6rem;bottom:30px;left:12px}.ed-no{left:13px;bottom:10px;font-size:.8rem}
+ .ed-body{padding:10px 12px 12px}.ed-body strong{font-size:.98rem}.ed-body span{font-size:.85rem}
+ .video-grid:not(.one){grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+ .video-grid:not(.one)>.video-card{scroll-snap-align:start}
+ .facts{gap:0}
+}
