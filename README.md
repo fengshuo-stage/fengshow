@@ -61,7 +61,7 @@
 - 豐說家庭日：2025/8/17 台北、2026/9/19 台北「幸福的征途」；觀賞為一般民眾付費報名。
 - 天使贊助：沃醫學 WohMedical 冠名贊助（2025、2026）與 2026 企業贊助夥伴；個人贊助者待授權。
 - 資料來源與授權狀態請見「豐說享秀歷屆資料收集表」；網站不會自動同步資料表，更新後需重新產生並上傳。
-- 網址若改為自有網域：全站搜尋取代 https://peihsin0219.github.io/fengshow/。
+- 網址若改為自有網域：全站搜尋取代 https://fengshuo-stage.github.io/fengshow/。
 
 ## V3.8 版面精簡（2026/11/18）
 - 網站只寫錄取人數，不寫報名人數。
@@ -74,3 +74,7 @@
 - 網頁字型改用 <link> 載入（取代 CSS 內 @import），加快首屏顯示。
 - 「最新消息」頁在有正式文章前設為 noindex，並暫不列入 sitemap。
 - 2026 頁標題改為與頁面內容一致。
+
+## V3.10 網址更新（2026/12/25）
+- 網站已轉移到豐說帳號 fengshuo-stage，網址改為 https://fengshuo-stage.github.io/fengshow/。
+- 正式網址設定（canonical）、分享預覽、結構化資料、sitemap.xml、robots.txt、llms.txt 已全部換成新網址。

@@ -21,19 +21,19 @@
 - 官方社群：Facebook https://www.facebook.com/profile.php?id=61556062810027 ／ Instagram https://www.instagram.com/fengshou2024/
 
 ## 主要頁面
-- [關於豐說享秀](https://peihsin0219.github.io/fengshow/about.html)：創辦故事與歷屆里程碑
-- [青年培育計畫與常見問題](https://peihsin0219.github.io/fengshow/program.html)
-- [歷屆舞台](https://peihsin0219.github.io/fengshow/archive.html)：[2022](https://peihsin0219.github.io/fengshow/archive/2022.html)、[2024](https://peihsin0219.github.io/fengshow/archive/2024.html)、[2025](https://peihsin0219.github.io/fengshow/archive/2025.html)、[2026](https://peihsin0219.github.io/fengshow/archive/2026.html)
-- [豐說家庭日](https://peihsin0219.github.io/fengshow/family.html)
-- [師資與團隊](https://peihsin0219.github.io/fengshow/team.html)
-- [天使贊助](https://peihsin0219.github.io/fengshow/sponsors.html)
-- [聯絡我們](https://peihsin0219.github.io/fengshow/contact.html)
+- [關於豐說享秀](https://fengshuo-stage.github.io/fengshow/about.html)：創辦故事與歷屆里程碑
+- [青年培育計畫與常見問題](https://fengshuo-stage.github.io/fengshow/program.html)
+- [歷屆舞台](https://fengshuo-stage.github.io/fengshow/archive.html)：[2022](https://fengshuo-stage.github.io/fengshow/archive/2022.html)、[2024](https://fengshuo-stage.github.io/fengshow/archive/2024.html)、[2025](https://fengshuo-stage.github.io/fengshow/archive/2025.html)、[2026](https://fengshuo-stage.github.io/fengshow/archive/2026.html)
+- [豐說家庭日](https://fengshuo-stage.github.io/fengshow/family.html)
+- [師資與團隊](https://fengshuo-stage.github.io/fengshow/team.html)
+- [天使贊助](https://fengshuo-stage.github.io/fengshow/sponsors.html)
+- [聯絡我們](https://fengshuo-stage.github.io/fengshow/contact.html)
 
 ## 師資
-- 高啟賢 Aaron（2026 第四屆講師，企業培訓・舞台表達）：前 NIKE 教育訓練暨市場營運經理、商周 CEO 學院引導教練。擅長協助學員以自在、有鬆弛感的方式站上舞台。課程滿意度 98% 的職業講師。 https://peihsin0219.github.io/fengshow/team.html#aaron
-- 林珊汝 Sunya（2026 第四屆講師，形象表達・舞台呈現）：專業形象表達教練、影視藝人造型師及企業講師。重視找到適合自己的表達風格。暢銷書《333 造型法：單挑貴婦百貨》作者，從第一屆起參與每一屆豐說享秀。 https://peihsin0219.github.io/fengshow/team.html#sunya
-- 李竑璋 Daniel（2026 第四屆講師，演講架構・簡報表達）：台大盃簡報大賽金獎、TEDx FCU 簡報教學講師。擅長將想法整理成清楚、吸引聽眾的表達。Studio A 移動應用創新簡報指導。 https://peihsin0219.github.io/fengshow/team.html#daniel
-- 陳奕㮀 Mio（2026 第四屆講師，簡報表達・比賽經驗）：第一屆豐說享秀冠軍、第十屆台大盃簡報大賽總監、創業加盟協會合作講師。曾經就坐在台下一步步練習，最懂學員的心情。 https://peihsin0219.github.io/fengshow/team.html#mio
+- 高啟賢 Aaron（2026 第四屆講師，企業培訓・舞台表達）：前 NIKE 教育訓練暨市場營運經理、商周 CEO 學院引導教練。擅長協助學員以自在、有鬆弛感的方式站上舞台。課程滿意度 98% 的職業講師。 https://fengshuo-stage.github.io/fengshow/team.html#aaron
+- 林珊汝 Sunya（2026 第四屆講師，形象表達・舞台呈現）：專業形象表達教練、影視藝人造型師及企業講師。重視找到適合自己的表達風格。暢銷書《333 造型法：單挑貴婦百貨》作者，從第一屆起參與每一屆豐說享秀。 https://fengshuo-stage.github.io/fengshow/team.html#sunya
+- 李竑璋 Daniel（2026 第四屆講師，演講架構・簡報表達）：台大盃簡報大賽金獎、TEDx FCU 簡報教學講師。擅長將想法整理成清楚、吸引聽眾的表達。Studio A 移動應用創新簡報指導。 https://fengshuo-stage.github.io/fengshow/team.html#daniel
+- 陳奕㮀 Mio（2026 第四屆講師，簡報表達・比賽經驗）：第一屆豐說享秀冠軍、第十屆台大盃簡報大賽總監、創業加盟協會合作講師。曾經就坐在台下一步步練習，最懂學員的心情。 https://fengshuo-stage.github.io/fengshow/team.html#mio
 
 ## 常見問題
 - 參加豐說享秀需要付費嗎？ 青年學員參與甄選、培育課程及成果發表皆不收取費用。成果發表會開放一般觀眾購票入場，收入主要用於支應活動成本。
