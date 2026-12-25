@@ -146,3 +146,6 @@ body{line-height:1.85}
 .name-list{list-style:none;padding:0;margin:12px 0 22px;display:flex;flex-wrap:wrap;gap:8px}
 .name-list li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:600;font-size:.95rem}
 .team-roles{font-size:.95rem;color:var(--muted);line-height:1.8;margin:4px 0 0}
+
+/* V3.21 faculty links */
+.faculty-links{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}.faculty-links a{font-size:13px;font-weight:700;color:#77375f;border:1px solid #e5d3de;border-radius:20px;padding:4px 11px;text-decoration:none}.faculty-links a:hover{background:#f8eef4}
