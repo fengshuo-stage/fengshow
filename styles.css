@@ -157,3 +157,9 @@ body{line-height:1.85}
 .results-table thead th{background:var(--dark);color:#fff;font-weight:700}
 .results-table tbody th a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
 .results-table tbody th{white-space:nowrap}
+.media-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.media-list li{padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:8px;line-height:1.7}
+.media-list a{text-decoration:underline;text-underline-offset:3px}
+.media-list .muted{color:var(--muted)}
+.edition-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.edition-nav .btn{text-align:center}@media(max-width:640px){.edition-nav .btn{flex:1 1 100%}}
