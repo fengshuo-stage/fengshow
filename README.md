@@ -284,3 +284,6 @@
 ## V3.61
 - 2025 第三屆頁「成果發表講評」改為「評審」：謝文憲、王永福（福哥）、劉宥彤（Amanda）；2026 第四屆頁新增「評審」：謝文憲、王永福（福哥）、葉丙成、劉宥彤（Amanda）、黃千容（Carol 2026-12-27）。
 - 聯絡頁移除「招生消息」卡片（Carol：招生消息出現在常見問題就好）。
+
+## V3.62
+- 英文名稱全站由 FengShow 改為 FengShuo（Carol 2026-12-27）：標題、頁尾、og:site_name、英文簡介、JSON-LD、llms.txt；Organization.alternateName 保留 FengShow 作別名。分享縮圖 og-image.jpg 重新產生（文字改 FengShuo）。網址與 repo 名稱（/fengshow/）不變。
