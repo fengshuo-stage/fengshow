@@ -287,3 +287,6 @@
 
 ## V3.62
 - 英文名稱全站由 FengShow 改為 FengShuo（Carol 2026-12-27）：標題、頁尾、og:site_name、英文簡介、JSON-LD、llms.txt；Organization.alternateName 保留 FengShow 作別名。分享縮圖 og-image.jpg 重新產生（文字改 FengShuo）。網址與 repo 名稱（/fengshow/）不變。
+
+## V3.63
+- 各屆頁新增「當屆報名頁」：2022、2024、2025 青年版 Notion；2025 職場版、2026 ACCUPASS；llms.txt 新增歷屆報名頁清單。
