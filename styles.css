@@ -163,3 +163,8 @@ body{line-height:1.85}
 .media-list .muted{color:var(--muted)}
 .edition-nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .edition-nav .btn{text-align:center}@media(max-width:640px){.edition-nav .btn{flex:1 1 100%}}
+
+
+.sponsor-grid{list-style:none;padding:0;margin:28px 0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}@media(max-width:600px){.sponsor-grid{grid-template-columns:1fr 1fr;gap:10px}.sponsor-grid a,.sponsor-grid span{min-height:68px;padding:12px 10px;font-size:.95rem}}.sponsor-grid li{display:flex}.sponsor-grid a,.sponsor-grid span{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:76px;padding:14px 16px;box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:700;line-height:1.45;color:inherit;text-decoration:none}.sponsor-grid a:hover{border-color:var(--orange);color:var(--orange)}
+
+.faculty-desc{flex:none}.faculty-content .faculty-links{margin-top:auto;padding-top:4px}
