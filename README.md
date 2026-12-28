@@ -290,3 +290,7 @@
 
 ## V3.63
 - 各屆頁新增「當屆報名頁」：2022、2024、2025 青年版 Notion；2025 職場版、2026 ACCUPASS；llms.txt 新增歷屆報名頁清單。
+
+## V3.64
+- 林郁婷 Carrie 師資卡改寫：第一段為 TED-Ed Student Talks 帶領人、台東「故鄉的聲音」計畫（連結本人 FB 貼文），第二段為 2025 小豐說與台東版；JSON-LD 與 llms.txt 同步。
+- Carrie 卡片用語改為 TED-Ed Student Talks Educator（本人貼文用語）。
