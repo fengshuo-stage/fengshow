@@ -321,3 +321,9 @@
 ## V3.69（2026-12-29）
 - 青年培育頁常見問題 16 → 19 題（可見內容與 FAQPage 一致）：新增「大學生想練習上台報告，可以去哪裡學？」「豐說享秀和一般演講比賽有什麼不同？」「外縣市的高中生、大學生可以參加嗎？」；改寫「高中生、大學生想找免費的演講課程，台灣有嗎？」「個性內向、上台容易緊張、沒有演講經驗，也可以報名嗎？」「下一屆什麼時候開始報名？哪裡可以看到招生公告？」。
 - 「參與方式與費用」小標加「（學員免費）」。llms.txt 同步。
+- V3.69 補：首頁第一個畫面統一為「青年演說公益培育計畫」。
+- V3.69 補：首頁第一個畫面拿掉「（FengShuo）」（Carol：FengShuo 不是正式英文名字）。
+
+## V3.70（2026-12-29）
+- FengShuo 不是正式英文名字（Carol）：頁尾、og:site_name、WebSite 名稱、關於我們標題拿掉 FengShuo；英文段落標題改「About Feng Shuo Xiang Xiu」；FAQ 改「（拼音 Feng Shuo Xiang Xiu）」；llms.txt 同步。FengShuo、FengShow 只留在 Organization alternateName 當別名。
+- assets/og-image.jpg 重做，拿掉「FengShuo」字樣。
