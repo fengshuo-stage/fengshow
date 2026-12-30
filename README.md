@@ -327,3 +327,8 @@
 ## V3.70（2026-12-29）
 - FengShuo 不是正式英文名字（Carol）：頁尾、og:site_name、WebSite 名稱、關於我們標題拿掉 FengShuo；英文段落標題改「About Feng Shuo Xiang Xiu」；FAQ 改「（拼音 Feng Shuo Xiang Xiu）」；llms.txt 同步。FengShuo、FengShow 只留在 Organization alternateName 當別名。
 - assets/og-image.jpg 重做，拿掉「FengShuo」字樣。
+
+## V3.71（2026-12-30）
+- 配合 GitHub repo 改名為 fengshuo-stage.github.io：全站網址由 https://fengshuo-stage.github.io/fengshow/ 改為 https://fengshuo-stage.github.io/（canonical、og、JSON-LD、sitemap、robots、llms.txt，共 323 處）。
+- 新增 fengshow/ 資料夾（13 個轉址頁）：舊網址 /fengshow/xxx.html 自動轉到新網址，舊連結與 Google 舊收錄不會失效。轉址頁不列入 sitemap。
+- **這版要在 repo 改名之後才上傳**；改名前上傳會讓現有網站的 canonical 指向還不存在的網址。
