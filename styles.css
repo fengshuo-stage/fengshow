@@ -184,3 +184,4 @@ body{line-height:1.85}
 @media(max-width:720px){.post-gallery{grid-template-columns:repeat(2,1fr)}.post-body{font-size:1.02rem}}
 button.btn{font:inherit;font-weight:700;cursor:pointer}.early[hidden]{display:none}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.early{background:#fff4ea;color:var(--ink);border-top:1px solid #f1d9c4}.early .eyebrow{color:#b85b24}.early h2{color:var(--ink)}.early .lead{color:var(--muted)}.early-form input{border:1px solid #e3c4a8}.early-note{color:var(--muted)}.early-note a{color:#a45727}.early-msg{color:#a45727}
