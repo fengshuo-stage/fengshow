@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<title>豐說享秀 練習系統</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* 色彩取自豐說享秀官網 styles.css */
+    --accent: #e9853f; --accent-border: #db7535; --accent-hover: #ffad70; --accent-ink: #b85b24; --on-accent: #241c17;
+    --accent-soft: #fff8f2; --accent-soft-line: #e3d1c2; --accent-soft-ink: #9d4c1e;
+    --ink: #22252a; --muted: #63666d; --line: #e7e3dd; --bg: #fbfaf7; --dark: #24262b;
+    --ok: #2f6b3a; --ok-soft: #e9f3ea; --warn: #8a5a00; --warn-soft: #fdf1d8; --bad: #b42318; --bad-soft: #fdecea;
+    --self: #24262b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6;
+    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif; }
+  a { color: var(--accent-ink); }
+  a:hover { color: #b8561b; }
+  nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px; flex-wrap: wrap; }
+  .brand { font-weight: 800; color: var(--ink); font-size: 20px; letter-spacing: .04em; text-shadow: 2px 2px 0 #f6b377; cursor: pointer; line-height: 1.3; }
+  .brand small { display: block; font-size: 11px; letter-spacing: .16em; color: #686868; text-shadow: none; font-weight: 600; }
+  .pagehead { background: #292b30; color: #fff; border-radius: 13px; padding: 26px 24px; margin-bottom: 18px; position: relative; overflow: hidden; }
+  .pagehead:before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 85% 30%, #a35c3480, transparent 45%), linear-gradient(120deg, #20232b, #3c3a39); opacity: .9; }
+  .pagehead > * { position: relative; }
+  .pagehead .eyebrow { color: #f3b582; }
+  .pagehead h1 { color: #fff; margin: 4px 0; }
+  .pagehead p { color: #dedede; margin: 0; }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .2em; color: #b7652c; text-transform: uppercase; }
+  .navlinks { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .navlinks button { background: none; border: 0; color: #374151; padding: 6px 10px; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  .navlinks button:hover { background: var(--accent-soft); color: #bd5d20; }
+  .navlinks .dark { background: var(--dark); color: #fff; border-radius: 7px; }
+  .navlinks .dark:hover { background: #3c3a39; color: #fff; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 22px; margin-bottom: 16px; box-shadow: 0 5px 20px #00000005; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .small { font-size: 13px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .between { justify-content: space-between; }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+  @media (max-width: 767px) { .grid2 { grid-template-columns: 1fr; } h1 { font-size: 21px; } .card { padding: 16px; } }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #f3f4f6; color: #4b5563; white-space: nowrap; }
+  .b-blue { background: var(--accent-soft); color: var(--accent-soft-ink); border: 1px solid var(--accent-soft-line); }
+  .b-green { background: var(--ok-soft); color: var(--ok); }
+  .b-off { background: #e3e6ea; color: #22252a; }
+  .b-yellow { background: var(--warn-soft); color: var(--warn); }
+  .b-red { background: var(--bad-soft); color: var(--bad); }
+  .btn { display: inline-block; border: 1px solid var(--accent-border); border-radius: 7px; padding: 9px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: var(--on-accent); text-decoration: none; font-family: inherit; }
+  .btn:hover { background: var(--accent-hover); color: var(--on-accent); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.ghost { background: #fff; color: #333; border: 1px solid #ddd; }
+  .btn.ghost:hover { background: #fbe8d7; }
+  .btn.sm { padding: 5px 10px; font-size: 13px; }
+  .btn.ghost.del { color: var(--bad); }
+  .btn.ghost.del:hover { background: var(--bad-soft); }
+  .btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 13px; padding: 0; }
+  label.f { display: block; font-weight: 700; font-size: 14px; margin: 12px 0 4px; }
+  input[type=text], input[type=password], input[type=url], input[type=number], input[type=datetime-local], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid #d6d2d4; border-radius: 10px; font-size: 15px; font-family: inherit; background: #fff; color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid #ed873b; outline-offset: 1px; }
+  @media (max-width: 767px) { input, select, textarea { font-size: 16px !important; } }
+  .item { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; background: #fff; }
+  .item.click { cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+  .item.click:hover { border-color: #e3c3a8; box-shadow: 0 6px 18px #b85b2414; }
+  .item h3 { margin: 0 0 4px; font-size: 16px; }
+  details.task { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; background: #fff; }
+  details.task > summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; }
+  details.task > summary::-webkit-details-marker { display: none; }
+  details.task[open] > summary { border-bottom: 1px solid var(--line); }
+  details.task .body { padding: 14px 16px; }
+  .dim { margin-bottom: 14px; }
+  .dim .name { font-weight: 700; font-size: 15px; }
+  .dim .hint { font-size: 12px; color: var(--muted); }
+  .scale { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .scale label { flex: 1; min-width: 40px; max-width: 64px; }
+  .scale input { position: absolute; opacity: 0; pointer-events: none; }
+  .scale span { display: block; text-align: center; padding: 9px 0; border: 1px solid #ded6cf; border-radius: 7px; font-weight: 700; cursor: pointer; background: #fff; user-select: none; }
+  .scale span:hover { background: #fbe8d7; }
+  .scale input:checked + span { background: var(--accent); color: var(--on-accent); border-color: var(--accent-border); }
+  .scale input:disabled + span { cursor: default; }
+  .rubric-li { background: #fff7f0; border-left: 4px solid #dc8c54; border-radius: 4px 10px 10px 4px; padding: 8px 12px; margin-bottom: 6px; }
+  .kv { display: flex; justify-content: space-between; background: var(--bg); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; font-size: 14px; }
+  .bigscore { font-size: 40px; font-weight: 800; color: var(--accent-ink); line-height: 1.1; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); padding: 8px 6px; white-space: nowrap; }
+  td { border-bottom: 1px solid #f3f4f6; padding: 8px 6px; vertical-align: top; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tablewrap { overflow-x: auto; }
+  /* 成績總表：每題一塊，欄寬固定，上下各題的欄位才會對齊 */
+  .gb > summary { cursor: pointer; }
+  .gb > summary h2 { display: inline; margin: 0 8px 0 0; }
+  .gb > table { table-layout: fixed; margin-top: 12px; }
+  .gb td { overflow-wrap: anywhere; }
+  .gb-who { width: 27%; } .gb-n { width: 14%; } .gb-t { width: 21%; }
+  .gb .gb-learn { padding-left: 32px; }
+  .hl { background: var(--bad-soft); }
+  .progress { height: 8px; background: #efe9e3; border-radius: 999px; overflow: hidden; }
+  .progress > div { height: 100%; background: var(--accent); }
+  .chip { display: inline-block; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; margin: 3px; font-size: 13px; cursor: pointer; }
+  .chip:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .rub-row { display: grid; grid-template-columns: 2fr 70px 1fr 1fr 36px; gap: 6px; margin-bottom: 6px; }
+  @media (max-width: 767px) { .rub-row { grid-template-columns: 1fr 70px; } }
+  .pwbox { background: var(--dark); color: #e5e7eb; border-radius: 12px; padding: 12px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; white-space: pre-wrap; }
+  .center { text-align: center; }
+  .login { max-width: 380px; margin: 8vh auto; }
+  #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 10px 18px;
+    border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 90vw; z-index: 50; }
+  #toast.show { opacity: 1; }
+  #toast.err { background: var(--bad); }
+  .loading { text-align: center; color: var(--muted); padding: 40px 0; }
+  .res th, .res td:first-child, .res td:nth-child(6) { white-space: nowrap; }   /* 手機上姓名不要被擠成一字一行 */
+  .pre { white-space: pre-wrap; word-break: break-word; }
+
+  /* ===== 花田 ===== */
+  .voyage-top { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+  @media (max-width: 767px) { .voyage-top { grid-template-columns: 1fr; } }
+  .pts { background: #fff8f2; border: 1px solid var(--accent-soft-line); border-radius: 13px; padding: 12px 18px; text-align: center; min-width: 150px; }
+  .pts b { display: block; font-size: 34px; color: var(--accent-ink); line-height: 1.1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge-g { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px 4px 6px; font-size: 13px; font-weight: 700; color: #a8a29c; }
+  .badge-g .ic { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #f1ece6; font-size: 14px; filter: grayscale(1); opacity: .6; }
+  .badge-g.on { color: var(--accent-soft-ink); border-color: var(--accent-soft-line); background: #fff8f2; }
+  .badge-g.on .ic { background: #ffe2c9; filter: none; opacity: 1; }
+  .field { position: relative; height: clamp(300px, 46vh, 440px); border-radius: 16px; overflow: hidden; margin-bottom: 16px; background: #7fc94c; }
+  .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .field .hd { position: absolute; left: 22px; right: 22px; top: 18px; color: #1f3a56; }
+  .field .hd h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 800; line-height: 1.2; margin: 0; text-shadow: 3px 3px 0 #f6b377; }
+  .field .hd p { margin: 4px 0 0; font-weight: 500; }
+  .field .act { position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .field .say { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); background: #fcfdf8; color: #1f3a56; border-radius: 13px; padding: 10px 20px; text-align: center; font-weight: 700; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .field .say.on { opacity: 1; }
+  .field.cast { position: fixed; inset: 0; height: auto; z-index: 40; border-radius: 0; margin: 0; }
+  .btn.magic { font-size: 18px; padding: 12px 26px; border: 2px solid #fff; }
+  .loginfield { position: fixed; inset: 0; height: auto; border-radius: 0; margin: 0; z-index: 0; }
+  .card.login { position: relative; z-index: 1; }
+  /* 學員首頁：分成「現在要做／可以看了／先等一下／沒有交」四區 */
+  .tg { margin: 0 0 20px; }
+  .tg > h2 { display: flex; align-items: center; gap: 9px; font-size: 20px; margin: 0 0 10px; }
+  .tg > h2 i { font-style: normal; display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 9px; border-radius: 99px; font-size: 17px; background: var(--c); color: var(--t); }
+  .tg.todo { --c: var(--accent); --t: var(--on-accent); } .tg.see { --c: var(--ok); --t: #fff; } .tg.wait { --c: #e3e6ea; --t: var(--ink); } .tg.miss { --c: #f0eeeb; --t: var(--muted); }
+  .tg-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .tg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 16px; }
+  .task1 { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 11px 14px; cursor: pointer; }
+  .task1:hover { border-color: #e3c3a8; box-shadow: 0 6px 18px #b85b2414; }
+  .task1:focus-visible, .pickf button:focus-visible { outline: 3px solid #ed873b; outline-offset: 1px; }
+  .task1 .pot { flex: none; width: 38px; height: 46px; display: grid; place-items: center; }
+  .task1 .pot svg { width: 100%; height: 100%; }
+  .task1 .tx { flex: 1; min-width: 0; }
+  .task1 h3 { margin: 0; font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+  .task1 small { display: block; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .task1 .go { flex: none; background: var(--c); color: var(--t); font-weight: 800; font-size: 15px; border-radius: 11px; padding: 9px 13px; white-space: nowrap; }
+  .tg.todo .task1 { border: 2px solid var(--c); padding: 15px 14px; }
+  .tg.todo .task1 .pot { width: 56px; height: 68px; }
+  .tg.todo .task1 h3 { font-size: 18.5px; }
+  .tg.todo .task1 .go { font-size: 17px; padding: 13px 14px; }
+  .task1 h3 { text-wrap: balance; }
+  @media (max-width: 600px) { .task1 { gap: 10px; } .tg.todo .task1 { padding: 14px 12px; } .tg.todo .task1 .pot { width: 44px; height: 58px; } .tg.todo .task1 h3 { font-size: 17.5px; } .tg.todo .task1 .go { font-size: 16px; padding: 12px; } }
+  .tg.miss .pot svg { filter: grayscale(1); opacity: .5; }
+  .word { color: var(--accent-ink); font-weight: 700; font-size: 13px; }
+  .kind { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .kind button { padding: 11px 8px; border: 2px solid transparent; border-radius: 12px; background: #f6f5f1; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; }
+  .kind button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+  .kind button:disabled { cursor: not-allowed; color: #6b6e74; }
+  .kind button:focus-visible { outline: 3px solid #ed873b; outline-offset: 1px; }
+  .answer { background: #f6f5f1; border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; line-height: 1.8; }
+  .pickf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 600px) { .pickf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .pickf button { display: grid; justify-items: center; line-height: 1.35; padding: 8px 4px; border: 2px solid transparent; border-radius: 12px; background: #f6f5f1; font: inherit; font-size: 13px; color: var(--ink); cursor: pointer; }
+  .pickf b { font-size: 15px; }
+  .pickf svg { width: 34px; height: 52px; }
+  .pickf button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+  .pickf button:disabled { cursor: not-allowed; background: #f0efec; color: #6b6e74; }
+  .pickf button:disabled:not([aria-pressed=true]) svg { filter: grayscale(1); opacity: .4; }
+  .celebrate .big svg { width: 110px; height: 160px; }
+  @media (prefers-reduced-motion: reduce) { .confetti i { animation: none !important; } }
+
+  /* 做事的頁面：一欄、一個橘色重點 */
+  .task-page { max-width: 700px; margin: 0 auto; }
+  .nowbar { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; width: 100%; text-align: left; font: inherit; border: 1px solid var(--accent-soft-line); border-radius: 13px; padding: 14px 18px; margin: 0 0 16px; background: var(--accent-soft); color: var(--accent-soft-ink); }
+  .nowbar.todo { background: var(--accent); border-color: var(--accent-border); color: var(--on-accent); }
+  .nowbar b { display: block; font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+  .nowbar span { font-size: 15px; }
+  button.nowbar { cursor: pointer; }
+  button.nowbar:hover { background: var(--accent-hover); }
+  button.nowbar:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .asg-top { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; }
+  .asg-flower { flex: none; width: 72px; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+  .asg-flower svg { width: 44px; height: 68px; }
+  details.more { border-top: 1px solid var(--line); margin-top: 14px; }
+  details.more > summary { cursor: pointer; padding: 12px 0 0; font-weight: 700; font-size: 14px; color: var(--accent-ink); }
+  details.more > .in { padding-top: 10px; }
+  .card > details.more:only-child { border-top: 0; margin-top: 0; }
+  .card > details.more:only-child > summary { padding-top: 0; }
+  .st { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; margin: 26px 0 8px; }
+  form > .st:first-child { margin-top: 4px; }
+  .st i { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+  @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .btn.wide { width: 100%; padding: 13px 18px; font-size: 17px; margin-top: 18px; }
+
+  /* 慶祝彈窗 */
+  .celebrate { position: fixed; inset: 0; z-index: 60; background: #24262bb3; display: grid; place-items: center; padding: 20px; }
+  .celebrate .box { position: relative; background: #fff; border-radius: 18px; padding: 30px 26px 24px; text-align: center; max-width: 360px; width: 100%; animation: pop .35s ease-out; overflow: hidden; }
+  .celebrate .big { font-size: 58px; line-height: 1; }
+  .celebrate h2 { font-size: 22px; margin: 12px 0 6px; }
+  .celebrate .plus { display: inline-block; margin: 8px 0 14px; padding: 3px 14px; border-radius: 999px; background: #fff1e4; color: var(--accent-soft-ink); font-weight: 800; }
+  @keyframes pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 61; }
+  .confetti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="app"><div class="loading">載入中…</div></main>
+<div id="toast"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="paint" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .92  1 0 0 0 -.44" result="l"/><feComposite in="l" in2="d" operator="in" result="m"/><feMerge><feMergeNode in="d"/><feMergeNode in="m"/></feMerge></filter></svg>
+
+<script>
+/* ========== 狀態與呼叫後端 ========== */
+/* 放在 Apps Script 裡時留空白；放到自己的網站時，填 Apps Script 網頁應用程式的網址（結尾是 /exec） */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzY3FjV8qGnYZdUPDdF97EjFD3EFt3vfO0St36USLl8yMoBKOijXc-oHBbZYssQdDIw/exec';
+/* 正式版和測試版放在同一個網站時，登入資料分開存，才不會互相登出 */
+const KEY = API_URL ? 'pr_' + API_URL.replace(/\/exec.*$/, '').slice(-12) + '_' : 'pr_';
+const S = { token: null, user: null, cur: null };
+try { S.token = localStorage.getItem(KEY + 'token'); S.user = JSON.parse(localStorage.getItem(KEY + 'user') || 'null'); } catch (e) {}
+
+function saveSession(token, user) {
+  S.token = token; S.user = user;
+  try {
+    if (token) { localStorage.setItem(KEY + 'token', token); localStorage.setItem(KEY + 'user', JSON.stringify(user)); }
+    else { localStorage.removeItem(KEY + 'token'); localStorage.removeItem(KEY + 'user'); }
+  } catch (e) {}
+}
+
+/* 把要求送到後端，回傳文字。放在網站時用 fetch，而且不帶 Google 帳號資料（credentials: 'omit'），
+   這樣手機登入了好幾個 Google 帳號也不會開錯 */
+function send(fn, args) {
+  if (!API_URL) return new Promise((ok, bad) => google.script.run.withSuccessHandler(ok).withFailureHandler(bad).api(fn, S.token, args));
+  if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL)) return Promise.reject(new Error('還沒填系統網址，請在這個檔案的 API_URL 貼上結尾是 /exec 的網址'));
+  /* 不設 Content-Type：瀏覽器會當成純文字送出，Apps Script 才收得到 */
+  return fetch(API_URL, { method: 'POST', credentials: 'omit', body: JSON.stringify({ fn, token: S.token, args }) })
+    .then(r => r.text(), () => { throw new Error('NetworkError'); });
+}
+/* 這幾個動作重送會多做一次（例如多出一題），連線中斷時不自動重試 */
+const ONCE = ['saveAssignment', 'deleteAssignment', 'createUsers', 'resetPassword', 'changePassword', 'exportResults', 'exportGradebook'];
+
+async function call(fn, ...args) {
+  for (let tries = 0; ; tries++) {
+    let o;
+    try {
+      const raw = await send(fn, args);
+      try { o = JSON.parse(raw); } catch (e) { throw new Error('too many: 系統忙碌'); }   /* Google 忙碌時會回傳一般網頁，不是資料 */
+    } catch (err) {
+      const msg = String(err && err.message || err);
+      // 很多人同時送出時，Google 可能暫時拒絕；自動重試幾次
+      const again = !API_URL || !ONCE.includes(fn);
+      if (again && tries < 3 && /simultaneous|too many|Service invoked|timed out|NetworkError/i.test(msg)) {
+        await new Promise(r => setTimeout(r, 800 + Math.random() * 1500 * (tries + 1))); continue;
+      }
+      throw new Error(again ? '連線發生問題，請再試一次。（' + msg + '）' : '連線中斷了，不確定有沒有完成。請重新整理，先確認結果再重做。');
+    }
+    if (o.ok) return o.data;
+    if (o.error === 'SESSION_EXPIRED') { saveSession(null, null); toast('登入已過期，請重新登入。', true); go('login'); throw new Error('登入已過期'); }
+    throw new Error(o.error);
+  }
+}
+
+/* ========== 小工具 ========== */
+function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function rich(s) { return esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? esc(u) : '#'; }
+function fmtNum(x) { return x === null || x === undefined || x === '' ? '—' : (Math.round(x * 100) / 100).toString(); }
+function sum(a) { return (a || []).reduce((s, x) => s + Number(x), 0); }
+let toastTimer;
+function toast(msg, err) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = ''; }, err ? 4500 : 2500);
+}
+function $(sel, root) { return (root || document).querySelector(sel); }
+const app = () => document.getElementById('app');
+function phaseBadge(p, kind) {
+  const cls = { '繳交中': 'b-yellow', '觀摩中': 'b-blue', '已結束': 'b-green', '未開放': 'b-off' }[p] || '';
+  return `<span class="badge ${cls}">${esc(phaseName(p, kind))}</span>`;
+}
+/* 文字題不用自評、不打分數、也不給同學觀摩：第二個期限就是輔導員寫回饋的期限 */
+const isText = x => x.kind === '文字';
+const due2 = x => isText(x) ? '輔導員回饋期限' : '觀摩期限';
+const phaseName = (p, kind) => kind === '文字' && p === '觀摩中' ? '輔導員回饋中' : p;
+async function busy(btn, fn) {
+  const old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = '處理中…'; }
+  try { return await fn(); }
+  catch (e) { toast(e.message, true); }
+  finally { if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = old; } }
+}
+
+/* ========== 路由 ========== */
+let route = { name: 'home', param: null };
+function go(name, param) { castTimers.forEach(clearTimeout); document.body.style.overflow = ''; route = { name, param }; window.scrollTo(0, 0); render(); }
+async function render(keepScroll) {
+  const y = window.scrollY;
+  renderNav();
+  if (!S.token) return viewLogin();
+  if (!keepScroll) app().innerHTML = '<div class="loading">載入中…</div>';
+  try {
+    const v = { home: viewHome, asg: viewAsg, edit: viewEdit, results: viewResults, gradebook: viewGradebook, users: viewUsers, account: viewAccount, login: viewLogin }[route.name] || viewHome;
+    await v(route.param);
+    if (keepScroll) window.scrollTo(0, y);
+  } catch (e) {
+    if (S.token) app().innerHTML = `<div class="card center"><p>${esc(e.message)}</p><button class="btn ghost" onclick="go('home')">回首頁</button></div>`;
+  }
+}
+
+function renderNav() {
+  const n = document.getElementById('nav');
+  if (!S.token || !S.user) { n.innerHTML = `<span class="brand">豐說享秀<small>練習系統</small></span>`; return; }
+  const u = S.user;
+  n.innerHTML = `
+    <span class="brand" onclick="go('home')">豐說享秀<small>練習系統</small></span>
+    <div class="navlinks">
+      <button onclick="go('home')">首頁</button>
+      ${u.admin ? `<button onclick="go('gradebook')">成績總表</button><button onclick="go('users')">帳號管理</button>` : ''}
+      <button onclick="go('account')" title="帳號設定">${esc(u.name)}<span class="muted small">（${esc((u.roles||[]).join("/"))}）</span></button>
+      <button class="dark" onclick="logout()">登出</button>
+    </div>`;
+}
+
+async function logout() {
+  try { await call('logout'); } catch (e) {}
+  saveSession(null, null); go('login');
+}
+
+/* ========== 登入 ========== */
+function viewLogin() {
+  renderNav();
+  app().innerHTML = `
+    <div class="field loginfield" id="loginField"></div>
+    <div class="card login">
+      <div class="eyebrow">豐說享秀</div>
+      <h1>逗陣綻Fun</h1>
+      <p class="muted">登入後就能繳交作業、看同學的作品。</p>
+      <form id="loginForm">
+        <label class="f">帳號</label>
+        <input type="text" name="acc" autocomplete="username" autocapitalize="none" required>
+        <label class="f">密碼</label>
+        <input type="password" name="pw" autocomplete="current-password" required>
+        <div style="margin-top:16px"><button class="btn" style="width:100%">登入</button></div>
+      </form>
+      <p class="muted small" style="margin-top:14px">帳號由講師建立；沒有帳號或忘記密碼，請聯絡講師。</p>
+    </div>`;
+  Field.mount($('#loginField'), [], { full: true });
+  $('#loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    busy(f.querySelector('button'), async () => {
+      const r = await call('login', f.acc.value.trim(), f.pw.value);
+      saveSession(r.token, r.user);
+      go('home');
+    });
+  });
+}
+
+/* ========== 首頁（依身分顯示） ========== */
+async function viewHome() {
+  const d = await call('home');
+  saveSession(S.token, d.user); renderNav();
+  const roleText = [d.user.admin ? '出題、管理帳號、查看成績' : '', d.user.teacher ? '幫分配到的作品評分' : '', d.user.student ? '繳交作業、向同學學習' : ''].filter(Boolean).join('・');
+  const onlyStudent = d.student && !d.admin && !d.teacher;
+  let html = onlyStudent ? '' : `<div class="pagehead"><div class="eyebrow">SHARE &amp; LEARN</div><h1>嗨，${esc(d.user.name)}</h1><p>${esc(roleText)}</p></div>`;
+  const times = x => `${x.phase === '未開放' ? `<b style="color:var(--ink)">${esc(x.openText)} 開放給學員</b><br>` : ''}繳交期限：${esc(x.subDueText)}　${due2(x)}：${esc(x.revDueText)}`;
+
+  if (d.admin) {
+    S.topics = d.admin;
+    html += `<div class="row between" style="margin-bottom:10px"><h1>題目管理</h1><button class="btn" onclick="go('edit')">＋ 出新題目</button></div>`;
+    html += d.admin.map(x => `
+      <div class="item">
+        <div class="row between"><h3>${esc(x.title)}</h3>${phaseBadge(x.phase, x.kind)}</div>
+        <div class="small">${Field.info(x.flower) ? `<span class="word">${esc(x.flower)}・${esc(Field.info(x.flower).w)}</span>` : '<span class="badge b-yellow">還沒選花，請按「編輯」選一種</span>'}${x.kind === '文字' ? '　<span class="muted">✎ 文字回答</span>' : ''}</div>
+        <div class="muted small">${times(x)}</div>
+        <div class="row between" style="margin-top:8px">
+          <span class="muted small">${x.phase === '未開放' ? '學員現在看不到' : `已繳交 ${x.subCount}・${!x.allocated ? '尚未分配' : isText(x) ? `輔導員回饋 ${x.teach}/${x.teachNeed}` : `學員寫學習 ${x.peer}/${x.peerNeed}・輔導員評分 ${x.teach}/${x.teachNeed}`}`}</span>
+          <div class="row">
+            <button class="btn sm" onclick="go('results','${esc(x.id)}')">結果</button>
+            <button class="btn sm ghost" onclick="go('edit','${esc(x.id)}')">編輯</button>
+            <button class="btn sm ghost del" onclick="askDelete('${esc(x.id)}')">刪除</button>
+          </div>
+        </div>
+      </div>`).join('') || `<div class="card center muted">還沒有題目，按「出新題目」開始。</div>`;
+  }
+
+  if (d.teacher) {
+    html += `<h1 style="margin-top:${d.admin ? 28 : 0}px">輔導員評分任務</h1>`;
+    html += d.teacher.map(x => `
+      <div class="item click" onclick="go('asg','${esc(x.id)}')">
+        <div class="row between"><h3>${esc(x.title)}</h3><span class="badge ${x.done >= x.need ? 'b-green' : 'b-yellow'}">${isText(x) ? '已回饋' : '已評'} ${x.done}/${x.need}</span></div>
+        <div class="muted small">${times(x)}</div>
+      </div>`).join('') || `<div class="card center muted">目前沒有分配給你的作品。繳交期限過後，系統會自動把作品分配給輔導員。</div>`;
+  }
+
+  if (d.student) {
+    html += (d.admin || d.teacher) ? `<h1 style="margin-top:28px">我的作業</h1>` : '';
+    html += gardenHtml(d.student, d.stats, onlyStudent ? d.user.name : '');
+  }
+  app().innerHTML = html;
+  if (d.student) {
+    Field.mount($('#field'), d.student.map(x => ({ flower: x.flower, stage: x.stage, learned: x.learned, fresh: x.id === S.fresh })));
+    S.fresh = null;
+  }
+}
+
+/* ========== 花田（花的圖案、手繪背景、動畫） ========== */
+const Field = (() => {
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, NS='http:/'+'/www.w3.org/2000/svg';
+const G='#4fa548',GD='#2f8050',GL='#8fd04e';
+const stem=(d,w=3)=>`<path d="${d}" fill="none" stroke="${GD}" stroke-width="${w}" stroke-linecap="round"/>`;
+const leaf=(d,c=G)=>`<path d="${d}" fill="${c}"/>`;
+const fan=(n,x,y,r,rx,ry,c,o=0)=>Array.from({length:n},(_,i)=>`<ellipse cx="${x}" cy="${y-r}" rx="${rx}" ry="${ry}" fill="${c}" transform="rotate(${o+i*360/n} ${x} ${y})"/>`).join('');
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const rays=(n,x,y,r0,r1,c,w,tip)=>Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n,cx=Math.cos(a),s=Math.sin(a);return `<path d="M${x+cx*r0} ${y+s*r0}L${x+cx*r1} ${y+s*r1}" stroke="${c}" stroke-width="${w}"/>`+(tip?dot(x+cx*r1,y+s*r1,tip,c):'')}).join('');
+const bell=(x,y)=>`<path d="M${x} ${y-9}c-9 0-10 9-12 17q4 3 6 0 3 4 6 0 3 4 6 0 2 3 6 0c-2-8-3-17-12-17z" fill="#fff"/><path d="M${x+2} ${y-8}c7 2 8 9 10 16q-4 3-6 0-1 1-2 1z" fill="#cfdcf3"/>`;
+const five=(x,y,r)=>fan(5,x,y,r*.62,r*.46,r*.5,'#4f93ea')+fan(5,x,y,r*.5,r*.2,r*.3,'#93c4fb')+dot(x,y,r*.27,'#ffd64d')+dot(x,y,r*.11,'#fff');
+const tri=(x,y,s)=>[-1,0,1].map(k=>`<g transform="translate(${x} ${y}) rotate(${k*82}) scale(${s})"><path d="M0 0C-15-8-14-24-5-24Q0-24 0-20 0-24 5-24C14-24 15-8 0 0z" fill="${k?G:GL}"/><path d="M-8-13Q0-19 8-13" fill="none" stroke="#d2f0a8" stroke-width="2"/></g>`).join('');
+const pinn=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})">${stem('M0 0V-44',1.6)}${[0,1,2,3,4,5,6].map(i=>`<ellipse cx="-7" cy="${-8-i*5.6}" rx="7" ry="2.3" fill="${G}" transform="rotate(24 -7 ${-8-i*5.6})"/><ellipse cx="7" cy="${-8-i*5.6}" rx="7" ry="2.3" fill="${GL}" transform="rotate(-24 7 ${-8-i*5.6})"/>`).join('')}</g>`;
+
+const F={
+ lily:{n:'鈴蘭',w:'傾聽',h:.88,c:'#fff',y:'像低著頭聽的小鈴鐺',q:'訪問一位家人，把聽來的故事說給大家聽',
+  s:stem('M50 158C48 110 44 66 66 40Q76 30 88 38')+stem('M53 84l-12 4M54 66l20 4M60 50l-17-4M74 35l4 14',1.6)+bell(38,96)+bell(76,80)+bell(40,56)+bell(79,58)+bell(90,46)+leaf('M50 158C10 130 6 84 20 62 42 92 52 122 50 158z')+leaf('M50 158C58 120 76 98 96 92 96 124 78 150 50 158z',GL)},
+ mimosa:{n:'含羞草',w:'同理',h:1.08,c:'#f29ac2',y:'輕輕一碰就有回應',q:'換一個角色，把同一件事再說一次',
+  s:stem('M50 158Q46 110 34 66M50 140Q66 110 70 84')+pinn(48,130,-68)+pinn(48,118,58)+pinn(44,98,-52)+pinn(62,112,82)+[[34,56,20],[71,76,16]].map(([x,y,r])=>rays(30,x,y,2,r,'#f27fb4',1.5,1.7)+dot(x,y,r*.56,'#fbb4d3')).join('')},
+ tulip:{n:'鬱金香',w:'停頓',h:0.86,c:'#f5893a',y:'晚上合起來休息，白天再打開',q:'說一段故事，在最重要的地方安靜三秒',
+  s:stem('M50 158V62',4)+leaf('M50 158C22 140 16 108 22 82 42 104 52 130 50 158z')+leaf('M50 158C54 128 68 108 84 98 86 128 72 150 50 158z',GL)+'<path d="M50 12C34 24 36 50 50 66 64 50 66 24 50 12z" fill="#ffc27a"/><path d="M26 18C18 46 28 68 50 70 52 46 42 28 26 18z" fill="#f5893a"/><path d="M74 18C82 46 72 68 50 70 48 46 58 28 74 18z" fill="#dd6a24"/>'},
+ forget:{n:'勿忘我',w:'回憶',h:0.84,c:'#6f9fea',y:'名字就是答案',q:'介紹一樣你捨不得丟的東西',
+  s:stem('M50 158Q48 110 50 76M50 120Q34 96 26 82M50 114Q68 92 76 78',2.6)+leaf('M50 158C28 150 14 130 12 114 34 118 48 134 50 158z')+leaf('M50 150C60 128 76 120 90 120 86 140 70 152 50 150z',GL)+five(26,74,16)+five(77,70,16)+five(50,72,17)+five(38,48,16)+five(64,46,16)+five(51,26,14)},
+ clover:{n:'白花三葉草',w:'連結',h:1.12,c:'#fff',y:'莖貼著地面蔓延，一株連著一株',q:'把兩樣不相干的東西，用一個故事連起來',
+  s:stem('M50 158Q52 100 50 58M50 158Q30 130 22 116M50 158Q72 132 80 112',3)+tri(22,118,1.15)+tri(80,114,1.2)+fan(14,50,48,17,4.6,10,'#e4e3ee')+fan(11,50,46,11,4.6,10,'#fff',14)+fan(7,50,42,5,4,8,'#fdf0f4')},
+ dande:{n:'蒲公英',w:'勾起',h:0.86,c:'#fff',y:'看到就想吹，好奇心跟著飛出去',q:'只說故事的開頭，讓人想知道後來',
+  s:stem('M50 158Q46 100 44 56M52 158Q70 130 78 104')+leaf('M50 158C30 156 12 142 4 126L18 130 16 118 30 130 32 118C44 132 50 144 50 158z')+leaf('M50 158C66 158 84 154 96 142L84 142 86 134 72 142C60 144 54 150 50 158z',GL)+dot(44,44,33,'#ffffff66')+rays(26,44,44,4,31,'#f4f7ff',1.2,2.8)+rays(16,44,44,3,20,'#fff',1.2,2.4)+dot(44,44,5,'#b08a55')+fan(16,78,96,10,3,8,'#fbbc1a')+fan(12,78,96,5,3,7,'#ffe050')},
+ crocus:{n:'番紅花',w:'勇氣',h:0.86,c:'#a884de',y:'冬末初春就從雪地裡冒出來',q:'說一件你第一次嘗試的事',
+  s:leaf('M48 158Q20 120 10 78 34 112 52 158z')+leaf('M52 158Q78 122 92 84 70 114 48 158z',GL)+leaf('M49 158Q36 110 34 84 46 118 53 158z')+'<path d="M46 158L47 96H54L55 158z" fill="#d9c9f2"/><path d="M50 26C34 46 36 80 50 104 64 80 66 46 50 26z" fill="#cba9f5"/><path d="M50 74L45 40M50 74V36M50 74L56 41" stroke="#fb8a1c" stroke-width="4" stroke-linecap="round"/><path d="M22 38C18 72 30 98 50 106 50 78 40 54 22 38z" fill="#a076e0"/><path d="M78 38C82 72 70 98 50 106 50 78 60 54 78 38z" fill="#8258c8"/>'},
+ daisy:{n:'雛菊',w:'真誠',h:0.8,c:'#fff',y:'簡單，不裝飾',q:'對一個人，說一句一直沒說的謝謝',
+  s:stem('M50 158Q54 110 48 52M52 128Q70 112 76 94')+leaf('M50 158C28 154 16 138 14 124 34 126 48 138 50 158z')+leaf('M51 150C62 134 76 132 88 134 80 150 66 156 51 150z',GL)+fan(16,48,44,21,5,13,'#d9e2f4',11)+fan(16,48,44,20,5,13,'#fff')+dot(48,44,11,'#f5b81c')+dot(46,42,7,'#ffd453')+fan(12,77,88,11,3.6,8,'#fff')+dot(77,88,6,'#f5b81c')},
+ iris:{n:'鳶尾花',w:'畫面',h:0.88,c:'#6b75e0',y:'英文名來自彩虹女神',q:'不給照片，讓大家看見一個地方',
+  s:stem('M50 158V66',4)+leaf('M46 158Q22 108 26 60 44 104 54 158z')+leaf('M50 158Q70 116 84 74 74 128 56 158z',GL)+'<g transform="translate(50 66) scale(.72) translate(-50 -66)"><path d="M50 60C26 46 26 16 42 6 56 18 58 40 50 60z" fill="#99a2f5"/><path d="M50 60C74 46 74 16 58 6 44 18 42 40 50 60z" fill="#7c86ea"/><path d="M50 54C30 46 8 54 6 76 14 92 34 82 50 60z" fill="#5a63d6"/><path d="M50 54C70 46 92 54 94 76 86 92 66 82 50 60z" fill="#464fc0"/><path d="M50 52C38 66 36 88 50 100 64 88 62 66 50 52z" fill="#6b75e0"/><path d="M50 58Q45 70 50 82 55 70 50 58z" fill="#ffd24a"/><path d="M42 58Q28 60 20 70 34 70 42 58zM58 58Q72 60 80 70 66 70 58 58z" fill="#ffd24a"/></g>'},
+ sun:{n:'向日葵',w:'自信',h:0.88,c:'#ffcb2e',y:'抬頭面向光',q:'站上舞台，用一分鐘介紹自己',
+  s:stem('M50 158Q54 110 50 50',5)+leaf('M52 122C32 126 14 112 10 94 34 90 50 102 52 122z')+leaf('M52 106C70 108 88 94 92 78 70 76 54 88 52 106z',GL)+'<g transform="translate(50 42) scale(.74) translate(-50 -42)">'+fan(16,50,42,26,6,14,'#f0a01a',11)+fan(16,50,42,25,6,14,'#ffcb2e')+dot(50,42,18,'#6a3f1e')+dot(50,42,12,'#855428')+rays(14,50,42,13,13.1,'#c98a45',2,1.3)+rays(8,50,42,7,7.1,'#c98a45',2,1.3)+'</g>'}
+};
+for(const k of['mimosa','clover'])F[k].s=`<g transform="translate(50 158) scale(.84) translate(-50 -158)">${F[k].s}</g>`; /* 葉子較寬，縮一點才不會超出框 */
+const seed='<svg viewBox="0 0 100 160" aria-hidden="true"><path d="M8 122Q50 92 92 122L86 144Q50 156 14 144z" fill="#8a6545"/><path d="M50 114Q48 92 50 78" stroke="#2f8050" stroke-width="5" fill="none"/><path d="M50 84C34 84 24 72 24 58 42 58 50 68 50 84z" fill="#4fa548"/><path d="M50 80C64 80 76 68 76 52 58 52 50 64 50 80z" fill="#8fd04e"/></svg>';
+const top0=x=>585-34*Math.sin(x/1600*Math.PI)+6*Math.sin(x/170);
+/* 小徑：草和花都不長在上面。onPath 用的是背景圖的座標（1600×900） */
+const TRAIL=new Path2D('M806 540C856 606 716 640 764 696S960 796 826 910H716C850 806 690 742 726 690S830 596 798 540z'),probe=document.createElement('canvas').getContext('2d');
+const onPath=(x,y)=>probe.isPointInPath(TRAIL,x,Math.min(y,905));
+function paint(c,W,H,dpr){
+ const q=c.getContext('2d');c.width=W*dpr;c.height=H*dpr;
+ const s=Math.max(W/1600,H/900),x0=800-W/2/s,x1=800+W/2/s,y0=900-H/s;
+ q.setTransform(dpr*s,0,0,dpr*s,dpr*W/2-800*dpr*s,dpr*H-900*dpr*s);
+ let sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},rr=(a,b)=>a+R()*(b-a),one=a=>a[Math.floor(R()*a.length)];
+ const lin=(ya,yb,...st)=>{const l=q.createLinearGradient(0,ya,0,yb);st.forEach((v,i)=>l.addColorStop(i/(st.length-1),v));return l};
+ const puff=(x,y,r,rgb,a,edge=.55)=>{const l=q.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,`rgba(${rgb},${a})`);l.addColorStop(edge,`rgba(${rgb},${a*.92})`);l.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=l;q.beginPath();q.arc(x,y,r,0,7);q.fill()};
+ const line=(x,y,dx,dy,w,col,b=0)=>{q.strokeStyle=col;q.lineWidth=w;q.beginPath();q.moveTo(x,y);q.quadraticCurveTo(x+dx/2+b,y+dy/2,x+dx,y+dy);q.stroke()};
+ q.lineCap='round';
+ /* 天空 */
+ q.fillStyle=lin(y0,560,'#3d9fdc','#6cc3ec','#a9e2f3','#e0f7f1');q.fillRect(x0,y0,x1-x0,900-y0);
+ for(let i=0;i<70;i++){q.save();q.translate(rr(x0,x1),rr(y0,470));q.scale(5,1);puff(0,0,rr(14,44),R()<.6?'255,253,244':'70,160,220',.07,.1);q.restore()}
+ /* 積雲：先鋪陰影，再往左上疊亮部 */
+ const cloud=(cx,cy,w,h,a)=>{const L=Array.from({length:5},(_,i)=>[(i-2)*.36+rr(-.1,.1),rr(.5,1)*(1-Math.abs(i-2)*.24),rr(.26,.36)]);
+  const top=t=>Math.max(.1*(1-t*t),...L.map(([m,k,v])=>{const z=1-((t-m)/v)**2;return z>0?k*Math.sqrt(z):0}));
+  const b=[];for(let i=0;i<260;i++){const t=rr(-.98,.98),e=top(t),v=i%3?R():1;b.push([cx+t*w,cy-v*e*h,rr(.05,.1)*w*(v>.9?.75:1.1),v])}
+  b.sort((m,n)=>m[3]-n[3]);
+  b.forEach(([x,y,r])=>puff(x+r*.2,y+r*.3,r*1.15,'140,192,230',.5*a,.4));b.forEach(([x,y,r,v])=>puff(x,y,r,v>.45?'240,248,252':'196,226,244',.6*a,.45));
+  b.forEach(([x,y,r,v])=>{if(v>.5)puff(x-r*.2,y-r*.25,r*.85,'255,253,246',.75*a,.5)});
+  for(let i=0;i<26;i++){q.save();q.translate(cx+rr(-1,1)*w,cy+rr(-.02,.06)*h);q.scale(4,1);puff(0,0,rr(.03,.07)*w,'206,218,224',.4*a,.1);q.restore()}};
+ cloud(1190,410,300,250,.95);cloud(560,440,210,120,.75);cloud(1530,450,170,100,.6);cloud(170,430,230,130,.7);
+ /* 山 */
+ const ridge=(pts,top,bot,lt,dk,n)=>{q.save();q.beginPath();q.moveTo(-60,640);const P=[];pts.forEach(([x,y],i)=>{if(i){const[a,b]=pts[i-1];for(let k=1;k<7;k++)P.push([a+(x-a)*k/7,b+(y-b)*k/7+rr(-7,7)])}P.push([x,y])});P.forEach(p=>q.lineTo(...p));q.lineTo(1660,640);q.closePath();q.fillStyle=lin(Math.min(...pts.map(p=>p[1])),560,top,bot);q.fill();q.clip();
+  P.forEach(([x,y])=>{for(let k=0;k<n;k++){const d=rr(4,90),left=R()<.5;line(x+(left?-1:1)*rr(0,20),y+d*.4,(left?-1:1)*rr(14,44),rr(22,60),rr(2,9),left?lt:dk)}});q.restore()};
+ ridge([[-60,470],[90,420],[230,452],[400,372],[520,436],[640,396],[790,452],[930,360],[1040,410],[1180,384],[1330,440],[1480,392],[1660,460]],'#5a9ccb','#b3e0e8','rgba(236,240,234,.12)','rgba(50,110,170,.1)',9);
+ ridge([[-60,520],[160,486],[330,508],[520,470],[760,516],[980,488],[1230,505],[1420,474],[1660,510]],'#4aa19f','#a3dcbe','rgba(190,240,190,.16)','rgba(30,120,130,.13)',7);
+ /* 霧 */
+ for(let i=0;i<26;i++){q.save();q.translate(rr(x0,x1),rr(490,560));q.scale(6,1);puff(0,0,rr(16,34),'222,248,240',.22,.1);q.restore()}
+ /* 遠丘與樹林 */
+ const hill=(f,ca,cb)=>{q.beginPath();q.moveTo(-60,700);for(let x=-60;x<=1660;x+=20)q.lineTo(x,f(x));q.lineTo(1660,700);q.closePath();q.fillStyle=lin(490,640,ca,cb);q.fill()};
+ const tree=(x,y,r,far)=>{for(let i=0;i<9;i++)puff(x+rr(-.6,.6)*r,y-rr(.2,1.2)*r,r*rr(.35,.6),far?'70,154,146':'34,120,84',.8,.7);for(let i=0;i<7;i++)puff(x-rr(-.2,.6)*r,y-rr(.7,1.5)*r,r*rr(.2,.36),far?'122,204,142':'142,212,70',.7,.6)};
+ const h1=x=>536-26*Math.sin(x/330+.6)-10*Math.sin(x/120),h2=x=>566-22*Math.sin(x/410+2.4)-6*Math.sin(x/90);
+ hill(h1,'#8ed2a0','#8ace76');for(let i=0;i<64;i++){const x=rr(-40,1640);if(Math.abs(x-1130)>90)tree(x,h1(x)+3,rr(7,14),1)}
+ /* 石塔遺跡 */
+ {q.save();q.translate(1090,h1(1130)+14);const st=new Path2D('M0 0V-104l8-5v-12h12v8h13v-10h12v12h12v-12l9 8V0z'),ar=new Path2D('M88 0v-50q26-42 56-2V0h-13v-44q-15-22-30 0V0z');
+  for(const d of[st,ar]){q.fillStyle=lin(-120,0,'#e3e9ea','#9fb8c6');q.fill(d);q.save();q.clip(d);for(let i=0;i<90;i++)line(rr(-4,150),rr(-120,0),rr(4,13),0,rr(1.5,4),one(['rgba(240,234,214,.4)','rgba(128,136,138,.28)','rgba(150,158,150,.3)']));q.fillStyle='rgba(98,112,126,.35)';q.fillRect(40,-130,28,140);q.fillRect(134,-80,20,90);for(let i=0;i<16;i++)puff(one([4,8,66,92,140])+rr(-6,6),rr(-44,0),rr(4,11),'90,170,70',.7,.5);q.restore()}
+  q.fillStyle='#4d7389';q.fill(new Path2D('M22 0v-22q9-15 18 0V0zM26-66v-13q5-8 10 0v13z'));q.restore()}
+ hill(h2,'#86cb5e','#92d454');for(let i=0;i<30;i++){const x=R()<.5?rr(-40,430):rr(1260,1640);tree(x,h2(x)+4,rr(12,25),0)}
+ /* 草原 */
+ q.save();q.beginPath();q.moveTo(-60,960);for(let x=-60;x<=1660;x+=20)q.lineTo(x,top0(x));q.lineTo(1660,960);q.closePath();q.fillStyle=lin(560,900,'#d2ee78','#80cb4a','#3a9450');q.fill();q.clip();
+ for(let i=0;i<60;i++){const y=rr(575,900);q.save();q.translate(rr(x0,x1),y);q.scale(4.5,1);puff(0,0,rr(10,30)*(1+(y-560)/200),one(['246,252,140','24,136,104','186,238,86','44,148,92']),.27,.1);q.restore()}
+ q.fillStyle='rgba(244,232,168,.7)';q.fill(TRAIL);
+ for(let i=0;i<6500;i++){const d=Math.pow(R(),.75),x=rr(x0,x1),y=560+350*d;const dx=rr(-3,5)*(.4+d),dy=-rr(3,13)*(.35+d*1.5);if(onPath(x-3,y)||onPath(x+3,y)||onPath(x+dx,y+dy))continue;line(x,y,dx,dy,.6+d*1.7,d<.35?one(['rgba(228,248,130,.5)','rgba(110,190,70,.45)','rgba(170,226,84,.5)']):one(['rgba(188,238,84,.42)','rgba(22,120,76,.36)','rgba(84,182,60,.42)','rgba(238,252,140,.26)']),rr(-2,2))}
+ q.restore();
+ /* 右上角的枝葉，和左上角照進來的光 */
+ const lx=x1,ly=y0,k=Math.min(1,(x1-x0)/1100);
+ for(let i=0;i<620;i++){const t=R(),a=rr(0,1.57),r=(60+Math.pow(t,.7)*230)*k,x=lx-Math.cos(a)*r*1.5,y=ly+Math.sin(a)*r*.62;q.fillStyle=one(i<330?['#2f8a4c','#1f744c','#52a83c']:['#7ccb3a','#a9e04a','#d6f26c','#52a83c']);q.globalAlpha=.85;q.beginPath();q.ellipse(x,y,rr(6,13)*k,rr(3,6)*k,rr(0,3),0,7);q.fill()}
+ q.globalAlpha=1;q.globalCompositeOperation='soft-light';puff(x0+120,y0,900,'255,250,200',.45,.1);q.globalCompositeOperation='source-over';
+}
+const K=Object.keys(F), BY={}; K.forEach(k=>{BY[F[k].n]=k});
+const pic=name=>`<svg viewBox="0 0 100 160" aria-hidden="true"><g filter="url(#paint)">${BY[name]?F[BY[name]].s:''}</g></svg>`;
+
+let cv=null,g=null,W=1,H=1,raf=0,vis=true,last=0,castAt=0,full=false,plots=[],kinds=[],ro=null,io=null,ready=false;
+const sprites={},FILT=document.getElementById('paint').outerHTML;
+const load=(k,s)=>{const im=new Image();im.onload=()=>{const mk=(w,h,z)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d');q.drawImage(im,0,0,w,h);q.globalCompositeOperation='source-atop'; /* 根部沉進草色、上方受光、越遠越淡 */
+  const l=q.createLinearGradient(0,h,0,0);l.addColorStop(0,'rgba(48,146,70,.75)');l.addColorStop(.42,'rgba(48,146,70,0)');l.addColorStop(.6,'rgba(255,247,220,0)');l.addColorStop(1,'rgba(255,247,220,.12)');q.fillStyle=l;q.fillRect(0,0,w,h);if(z){q.fillStyle=`rgba(196,240,214,${z})`;q.fillRect(0,0,w,h)}return c};sprites[k]=[mk(300,480,0),mk(75,120,.03),mk(25,40,.14)];if(!vis||calm)draw(performance.now());kick()};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="${NS}" width="300" height="480" viewBox="0 0 100 160">${FILT}<g filter="url(#paint)">${s}</g></svg>`)};
+function prepare(){if(ready)return;ready=true;K.forEach(k=>load(k,F[k].s));load('grass',[['M50 158Q44 120 24 96',G],['M50 158Q50 110 44 74','#5fb548'],['M50 158Q56 116 74 88','#a5dc58'],['M46 158Q34 136 14 126',GD],['M54 158Q68 132 88 122',G],['M52 158Q58 126 60 104','#c4ee74']].map(([d,c])=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join(''));}
+let sd=7; const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+/* 由近到遠：第一朵花開在離觀看者最近的地方，之後往後延伸 */
+const spots=[[-.52,.84],[.6,.84],[-.86,.64],[.88,.64],[-.34,.4],[.4,.4],[-.74,.32],[.76,.3],[-.24,.26],[.26,.2],[-.5,.14],[.5,.1]];
+const clump=spots.map(([u,d])=>Array.from({length:40},(_,i)=>{const a=rnd()*6.28,r=i?Math.sqrt(rnd()):0;return{u:u+Math.cos(a)*r*.2,d:d+Math.sin(a)*r*.14,z:.8+rnd()*.35,p:rnd()*6,w:i*35}}));
+const wide=Array.from({length:1700},()=>{const u=(rnd()*2-1)*1.08,d=.015+.985*Math.pow(rnd(),1.3);return{u,d,z:.78+rnd()*.4,p:rnd()*6,m:rnd(),zone:Math.floor((u*1.6+d*3+rnd()*1.1+4)*1.9)}});
+const tufts=Array.from({length:420},()=>({u:(rnd()*2-1)*1.05,d:.02+.98*rnd(),z:.45+rnd()*.35,p:rnd()*6}));
+const pos=(u,d)=>{const s=Math.max(W/1600,H/900),x=W/2+u*W/2,vx=800+(x-W/2)/s,ty=H-(900-top0(vx))*s;return[x,ty+(H*1.04-ty)*d]};
+/* 畫面大小改變時，重新標出哪些草和花會長在小徑上，標到的就不畫 */
+const clearTrail=()=>{const s=Math.max(W/1600,H/900);[...clump.flat(),...wide,...tufts].forEach(o=>{const[x,y]=pos(o.u,o.d),e=size(o.d)*o.z*.26,vx=800+(x-W/2)/s,vy=900-(H-y)/s;o.off=[-e,0,e].some(k=>onPath(vx+k/s,vy))})};
+const grow=t=>t<=0?0:t>=1?1:1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2);
+const put=(k,x,y,h,sway)=>{const sp=sprites[k];if(!sp||h<1)return;const im=h>110?sp[0]:h>36?sp[1]:sp[2],w=h*.625;g.save();g.translate(x,y);if(sway)g.transform(1,0,sway,1,0,0);g.drawImage(im,-w/2,-h,w,h);g.restore()};
+const size=d=>Math.min(Math.max(H,360),640)*.2*(.16+.84*d);
+const petals=Array.from({length:170},()=>({x:rnd(),y:rnd(),v:.4+rnd()*.8,p:rnd()*6,s:3+rnd()*5,c:['#fff','#93c4fb','#cfe6ff','#ffb066','#fbb4d3'][Math.floor(rnd()*5)]}));
+
+function circle(now){
+ const t=(now-castAt)/1000; if(t<0||t>7)return;
+ const [x,y]=pos(0,.42),R=Math.min(W*.42,H*.62)*Math.min(1,grow(t/1.1)),a=Math.min(1,t*2)*Math.max(0,Math.min(1,(6.5-t)/1.5));
+ g.save();g.translate(x,y);g.scale(1,.34);g.globalAlpha=a;
+ const l=g.createRadialGradient(0,0,0,0,0,R);l.addColorStop(0,'#fff6cfdd');l.addColorStop(1,'#ffe07a00');g.fillStyle=l;g.beginPath();g.arc(0,0,R,0,7);g.fill();
+ g.strokeStyle='#fffbe6';g.lineWidth=3;for(const r of[1,.93,.6,.3]){g.beginPath();g.arc(0,0,R*r,0,7);g.stroke()}
+ g.rotate(t*.35);for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.ellipse(0,-R*.5,R*.17,R*.42,0,0,7);g.stroke();g.beginPath();g.arc(0,-R*.765,R*.09,0,7);g.stroke()}
+ g.rotate(-t*.8);for(let i=0;i<48;i++){g.rotate(Math.PI/24);g.beginPath();g.moveTo(0,-R*.94);g.lineTo(0,-R*(i%4?.965:.99));g.stroke()}
+ g.restore();
+}
+function fly(x,y,now,i,s){
+ const f=Math.abs(Math.sin(now/110+i*2))*.8+.2; g.save();g.translate(x,y);g.rotate(Math.sin(now/700+i)*.35);g.scale(s,s);
+ for(const q of[-1,1]){g.fillStyle='#f5893a';g.beginPath();g.ellipse(q*7*f,-4,7*f,8,q*.5,0,7);g.fill();g.fillStyle='#ffc27a';g.beginPath();g.ellipse(q*5*f,5,5*f,6,-q*.4,0,7);g.fill()}
+ g.fillStyle='#26345c';g.fillRect(-1,-7,2,15);g.restore();
+}
+function draw(now){
+ if(!g)return;const list=[];g.clearRect(0,0,W,H);
+ plots.forEach(p=>{
+  if(p.glow){const[x,y]=pos(...p.at),r=size(p.at[1])*2.6+30,a=.75+.25*Math.sin(now/900+p.i);g.save();g.translate(x,y);g.scale(1,.5);const l=g.createRadialGradient(0,0,0,0,0,r);l.addColorStop(0,`rgba(255,240,160,${.85*a})`);l.addColorStop(1,'rgba(255,240,160,0)');g.fillStyle=l;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.restore()}
+  p.c.forEach(o=>list.push([o.d,p.k,o,(now-p.born-o.w)/900]));
+ });
+ if(castAt||full){
+  if(castAt)circle(now);
+  const N=Math.min(1700,Math.round(180+W*.72));
+  for(let i=0;i<N;i++){const o=wide[i];list.push([o.d,kinds[(o.m<.65?i:o.zone+40)%kinds.length],o,full?1:(now-castAt-900-Math.hypot(o.u,(o.d-.42)*1.3)*2600)/900])}
+ }
+ tufts.forEach((o,i)=>{if(W>600||i%2)list.push([o.d,'grass',o,1])});
+ list.sort((a,b)=>a[0]-b[0]);
+ for(const[,k,o,t]of list){const e=o.off?0:grow(t);if(!e)continue;const[x,y]=pos(o.u,o.d);
+  put(k,x,y,size(o.d)*(F[k]?F[k].h:1)*o.z*e,calm?0:Math.sin(now/1300+o.p+o.u*4)*.05)}
+ plots.forEach(p=>{const[x,y]=pos(...p.at),h=size(p.at[1]);if(p.fly)fly(x+Math.sin(now/1500+p.i)*h*.55,y-h*1.05-10+Math.cos(now/900)*9,now,p.i,.7+h/190)});
+ if(!calm){const m=castAt?170:16;for(let i=0;i<m;i++){const p=petals[i],x=((p.x+now*.00003*p.v*(castAt?2.2:1))%1.1)*W-10,y=((p.y+now*.000022*p.v)%1.05)*H+Math.sin(now/800+p.p)*14;if(castAt&&i>16)g.globalAlpha=Math.max(0,Math.min(1,(now-castAt-1200)/2500));g.save();g.translate(x,y);g.rotate(now/900*p.v+p.p);g.fillStyle=p.c;g.beginPath();g.ellipse(0,0,p.s,p.s*.5,0,0,7);g.fill();g.restore();g.globalAlpha=1}}
+}
+const loop=now=>{raf=0;if(!vis||!cv||!cv.isConnected)return;const busy=castAt&&now-castAt<7500||plots.some(p=>now-p.born<3500);if(busy||now-last>32){last=now;draw(now)}raf=requestAnimationFrame(loop)};
+const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+
+/* topics：[{flower, stage, learned, fresh}]；opt.full：直接鋪滿十種花（登入頁背景） */
+function mount(host,topics,opt){
+ prepare();if(ro)ro.disconnect();if(io)io.disconnect();
+ const bg=document.createElement('canvas');cv=document.createElement('canvas');g=cv.getContext('2d');bg.setAttribute('aria-hidden','true');cv.setAttribute('aria-hidden','true');host.prepend(bg,cv);
+ castAt=0;full=!!(opt&&opt.full);vis=true;
+ plots=topics.map((t,i)=>({t,i})).filter(({t})=>t.stage>0&&BY[t.flower]).map(({t},i)=>{const s=spots[i%spots.length],c=clump[i%spots.length];return{i,k:BY[t.flower],at:s,c,born:t.fresh?performance.now()+500:-1e9,fly:!!t.learned,glow:t.stage>2}});
+ kinds=full?K.slice():[...new Set(plots.map(p=>p.k))];
+ ro=new ResizeObserver(()=>{if(!host.isConnected)return;const d=Math.min(devicePixelRatio||1,2);W=host.clientWidth;H=host.clientHeight;if(!W||!H)return;cv.width=W*d;cv.height=H*d;clearTrail();paint(bg,W,H,d);g.setTransform(d,0,0,d,0,0);draw(performance.now())});ro.observe(host);
+ io=new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)kick()});io.observe(host);kick();
+}
+return {mount,pic,seed,info:n=>F[BY[n]]||null,names:K.map(k=>F[k].n),
+ cast(){if(!kinds.length)return;castAt=performance.now();kick()},uncast(){castAt=0;kick()}};
+})();
+
+/* ========== 我的花田 ========== */
+const BADGE_ICONS = { first: '🌱', reviewer: '🦋', learner: '🌟', streak: '🌷', explorer: '🌻' };
+
+/* 橘色的「現在要做」橫條：實心＝有事要做，淺色＝先等著 */
+function nowBar(todo, title, sub, click) {
+  const tag = click ? 'button' : 'div';
+  return `<${tag} class="nowbar ${todo ? 'todo' : ''}" ${click ? `type="button" onclick="${click}"` : ''}><b>${title}</b><span>${sub}</span></${tag}>`;
+}
+/* 這一題現在是什麼狀態：g 放在哪一區、btn 按鈕的字、note 標題下面的小字、due 期限（排順序用） */
+function stateOf(x) {
+  const tx = isText(x), d = t => { const m = /^\d+\/(\d+)\/(\d+) (.+)$/.exec(t); return m ? `${+m[1]}/${+m[2]} ${m[3]}` : esc(t); };
+  if (x.missed) return { g: 'miss', note: '期限已過' };
+  if (x.stage === 3) return !tx ? { g: 'see', btn: '看成績', note: '成績出來了' } : x.showTeacher ? { g: 'see', btn: '看回饋', note: '輔導員的回饋' } : { g: 'see', btn: '看作業', note: '已經完成' };
+  if (x.phase === '繳交中') return x.submitted ? { g: 'wait', note: `已交出，${d(x.subDueText)} 前可以修改` } : { g: 'todo', btn: '交作業', note: `${d(x.subDueText)} 截止`, due: x.subDueText };
+  if (!tx && x.need && x.done < x.need) return { g: 'todo', btn: '寫學習', note: `已寫 ${x.done}/${x.need} 則<br>${d(x.revDueText)} 截止`, due: x.revDueText };
+  return { g: 'wait', note: tx ? (x.showTeacher ? `已交出，${d(x.revDueText)} 看回饋` : '已交出') : `${d(x.revDueText)} 公布成績` };
+}
+
+/* 四區的題目清單：沒有題目的那一區不顯示；「現在要做」期限近的排前面 */
+function taskGroups(list) {
+  const all = list.map((x, i) => ({ x, i, s: stateOf(x) }));
+  const group = (g, name) => {
+    const rows = all.filter(o => o.s.g === g);
+    if (!rows.length) return '';
+    if (g === 'todo') rows.sort((a, b) => a.s.due < b.s.due ? -1 : a.s.due > b.s.due ? 1 : 0);
+    return `<section class="tg ${g}"><h2><i>${rows.length}</i>${name}</h2><div class="tg-list">${rows.map(({ x, i, s }) => `<button type="button" class="task1" onclick="go('asg','${esc(x.id)}')">
+      <span class="pot">${x.stage > 0 && Field.info(x.flower) ? Field.pic(x.flower) : Field.seed}</span>
+      <span class="tx"><small>第 ${i + 1} 題</small><h3>${esc(x.title)}</h3><small>${s.note}</small></span>${s.btn ? `<span class="go">${s.btn}</span>` : ''}
+    </button>`).join('')}</div></section>`;
+  };
+  return (group('todo', '現在要做') || nowBar(false, '目前沒有要做的事', '有新題目、回饋或成績時，會出現在下面'))
+    + group('see', '可以看了') + `<div class="tg-two">${group('wait', '先等一下')}${group('miss', '沒有交')}</div>`;
+}
+
+function gardenHtml(list, st, hello) {
+  const badges = st.badges.map(b => `<span class="badge-g ${b.on ? 'on' : ''}" title="${esc(b.desc)}" style="cursor:pointer" onclick="toast('${esc(b.name)}：${esc(b.desc)}${b.on ? '（已取得）' : ''}')"><span class="ic">${BADGE_ICONS[b.key] || '★'}</span>${esc(b.name)}</span>`).join('');
+  const can = st.flowers >= st.goal;
+  return `
+    <section class="field" id="field" aria-label="我的花田">
+      <div class="hd"><h1>逗陣綻Fun</h1><p>${hello ? `嗨，${esc(hello)}。` : ''}見過的花，才變得出來。<br>每完成一題，就獲得一種花的能力。</p></div>
+      <div class="say" role="status"></div>
+      <div class="act">${CAST_ON && can ? '<button type="button" class="btn magic" onclick="castField()">施展花田魔法</button>' : ''}</div>
+    </section>
+    ${list.length ? taskGroups(list) : '<div class="card center muted">目前還沒有作業，第一顆種子很快就會出現。</div>'}
+    <div class="card" style="margin-top:16px">
+      <div class="voyage-top">
+        <div class="pts"><span class="small muted">綻放積分</span><b>${st.points}</b><span class="small muted">${can ? `收集到 ${st.flowers} 種花` : `收集 ${st.flowers} / ${st.goal} 種花`}</span></div>
+        <div>
+          <div class="small muted" style="margin-bottom:6px">徽章（點一下看取得條件）</div>
+          <div class="badges">${badges}</div>
+          <div class="small muted" style="margin-top:8px">交作業 +10・看同學的影片，每寫一則學習 +5</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* 「施展花田魔法」全螢幕效果：第一版先不用。以後要用，把 false 改成 true */
+const CAST_ON = false;
+let castTimers = [];
+function castField() {
+  const el = $('#field'); if (!el) return;
+  castTimers.forEach(clearTimeout);
+  const say = $('.say', el), act = $('.act', el);
+  el.classList.add('cast'); document.body.style.overflow = 'hidden'; say.classList.remove('on'); act.innerHTML = '';
+  Field.cast();
+  castTimers = [
+    setTimeout(() => { say.textContent = '花田魔法，施展成功。你見過的花，都開了。'; say.classList.add('on'); }, 4600),
+    setTimeout(() => {
+      act.innerHTML = '<button type="button" class="btn magic" onclick="castField()">再施展一次</button><button type="button" class="btn ghost" onclick="endCast()">回到我的花田</button>';
+      act.lastChild.focus({ preventScroll: true });
+    }, 6500)
+  ];
+}
+function endCast() {
+  castTimers.forEach(clearTimeout);
+  document.body.style.overflow = '';
+  const el = $('#field'); if (!el) return;
+  el.classList.remove('cast'); $('.say', el).classList.remove('on'); Field.uncast();
+  $('.act', el).innerHTML = '<button type="button" class="btn magic" onclick="castField()">施展花田魔法</button>';
+}
+
+/* 題目右上角的一朵小花 */
+function asgFlower(name, got) {
+  const f = Field.info(name);
+  return f ? `<div class="asg-flower">${got ? Field.pic(name) : Field.seed}<br>${esc(f.n)}<br>${esc(f.w)}</div>` : '';
+}
+function asgNow(d) {
+  const a = d.a, s = d.mySub, left = (d.tasks || []).filter(t => !t.done).length;
+  if (d.phase === '繳交中') return s
+    ? nowBar(false, '✓ 已交出', `${esc(a.subDueText)} 前都可以修改`)
+    : nowBar(true, '現在要做：交作業', `${esc(a.subDueText)} 截止`);
+  if (d.phase === '觀摩中' && left) return nowBar(true, `現在要做：看同學作品、寫學習，還有 ${left} 則`, `${esc(a.revDueText)} 截止`);
+  if (!s) return nowBar(false, '這一題沒有交', isText(a) ? '已經超過繳交期限' : '超過繳交期限，不會有成績');
+  if (isText(a)) return d.phase === '觀摩中'
+    ? nowBar(false, '✓ 都完成了', a.showTeacher ? `${esc(a.revDueText)} 可以看輔導員的回饋` : '這一題已經交出')
+    : nowBar(false, a.showTeacher ? (d.result && d.result.teacher !== 'pending' ? '輔導員的回饋來了' : '輔導員還在寫回饋') : '✓ 這一題完成了', a.showTeacher && d.result && d.result.teacher !== 'pending' ? '看看哪裡做得好，哪裡可以更好' : '');
+  if (d.phase === '觀摩中') return nowBar(false, '✓ 都完成了', `${esc(a.revDueText)} 公布成績`);
+  return nowBar(false, '成績出來了', a.showTeacher ? '看看輔導員的回饋，還有同學跟你學到什麼' : '看看同學跟你學到什麼');
+}
+
+function celebrate(icon, title, msg, plus) {
+  const colors = ['#e9853f', '#ffcb2e', '#ffb066', '#93c4fb', '#cba9f5', '#8fd04e'];
+  const conf = document.createElement('div');
+  conf.className = 'confetti';
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement('i');
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = (1.8 + Math.random() * 1.8) + 's';
+      c.style.animationDelay = (Math.random() * .5) + 's';
+      conf.appendChild(c);
+    }
+  }
+  const box = document.createElement('div');
+  box.className = 'celebrate';
+  box.innerHTML = `<div class="box"><div class="big">${icon}</div><h2>${esc(title)}</h2>
+    ${plus ? `<div class="plus">綻放積分 +${plus}</div>` : ''}<p class="muted">${esc(msg)}</p>
+    <button class="btn" style="width:100%;margin-top:6px">繼續</button></div>`;
+  const close = () => { box.remove(); conf.remove(); };
+  box.addEventListener('click', e => { if (e.target === box || e.target.tagName === 'BUTTON') close(); });
+  document.body.appendChild(box);
+  document.body.appendChild(conf);
+  setTimeout(() => conf.remove(), 4500);
+}
+
+/* ========== 評分元件 ========== */
+function scaleForm(rubric, scores, disabled, prefix) {
+  return rubric.map((r, i) => {
+    const opts = [];
+    for (let v = 1; v <= Number(r.max); v++) {
+      const chk = scores && Number(scores[i]) === v ? 'checked' : '';
+      opts.push(`<label><input type="radio" name="${prefix}d${i}" value="${v}" ${chk} ${disabled ? 'disabled' : ''}><span>${v}</span></label>`);
+    }
+    return `<div class="dim">
+      <div class="name">${esc(r.name)} <span class="muted small">（滿分 ${esc(r.max)}）</span></div>
+      ${r.low || r.high ? `<div class="hint">1 = ${esc(r.low)}　↔　${esc(r.max)} = ${esc(r.high)}</div>` : ''}
+      <div class="scale">${opts.join('')}</div>
+    </div>`;
+  }).join('');
+}
+function readScores(form, rubric, prefix) {
+  const out = [];
+  for (let i = 0; i < rubric.length; i++) {
+    const el = form.querySelector(`input[name="${prefix}d${i}"]:checked`);
+    if (!el) { toast(`請幫「${rubric[i].name}」選一個分數。`, true); return null; }
+    out.push(Number(el.value));
+  }
+  return out;
+}
+
+/* ========== 雷達圖 ========== */
+function radar(rubric, selfVals, teachVals) {
+  const n = rubric.length;
+  if (n < 3) return '';
+  const W = 440, H = 320, cx = 220, cy = 160, R = 105;
+  const pt = (i, r) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const poly = vals => vals.map((v, i) => pt(i, R * Math.max(0, Math.min(1, (Number(v) || 0) / Number(rubric[i].max)))).map(x => x.toFixed(1)).join(',')).join(' ');
+  let g = '';
+  [0.25, 0.5, 0.75, 1].forEach(k => { g += `<polygon points="${rubric.map((_, i) => pt(i, R * k).map(x => x.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#e7e3dd"/>`; });
+  rubric.forEach((_, i) => { const p = pt(i, R); g += `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#e7e3dd"/>`; });
+  if (teachVals) g += `<polygon points="${poly(teachVals)}" fill="#e9853f" fill-opacity=".28" stroke="#c46c33" stroke-width="2" stroke-linejoin="round"/>`;
+  if (selfVals) g += `<polygon points="${poly(selfVals)}" fill="#24262b" fill-opacity=".06" stroke="#24262b" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round"/>`;
+  rubric.forEach((r, i) => {
+    const p = pt(i, R + 18);
+    const anchor = Math.abs(p[0] - cx) < 5 ? 'middle' : (p[0] > cx ? 'start' : 'end');
+    /* 名稱太長就分成兩行，每行最多 7 個字 */
+    const nm = String(r.name), cut = Math.max(nm.indexOf('、') + 1, nm.indexOf('是否'));   /* 先找「、」或「是否」的地方換行 */
+    const h = nm.length <= 7 ? nm.length : cut > 1 && cut <= 7 && nm.length - cut <= 7 ? cut : Math.min(7, Math.ceil(nm.length / 2));
+    const lines = nm.length > 7 ? [nm.slice(0, h), nm.length > h + 7 ? nm.slice(h, h + 6) + '…' : nm.slice(h)] : [nm];
+    const x = p[0].toFixed(1), up = Math.sin(-Math.PI / 2 + 2 * Math.PI * i / n);
+    const y0 = p[1] + 5 - (lines.length - 1) * (up < -.9 ? 16 : up > .9 ? 0 : 8);
+    const tip = `${r.name}：${[selfVals && '自評 ' + fmtNum(selfVals[i]), teachVals && '輔導員 ' + fmtNum(teachVals[i])].filter(Boolean).join('、')}（滿分 ${r.max}）`;
+    g += `<text text-anchor="${anchor}" font-size="14" fill="#374151">${lines.map((t, k) => `<tspan x="${x}" y="${(y0 + k * 16).toFixed(1)}">${esc(t)}</tspan>`).join('')}<title>${esc(tip)}</title></text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:440px;display:block;margin:0 auto" role="img" aria-label="${teachVals ? '自評與輔導員評分' : '自評'}雷達圖">${g}</svg>
+    <div class="row" style="justify-content:center;gap:16px;font-size:12px;color:#4b5563">
+      ${selfVals ? '<span><span style="display:inline-block;width:10px;height:10px;background:#24262b;border-radius:2px"></span> 自評（虛線）</span>' : ''}
+      ${teachVals ? '<span><span style="display:inline-block;width:10px;height:10px;background:#e9853f;border-radius:2px"></span> 輔導員</span>' : ''}
+    </div>`;
+}
+
+/* ========== 作品卡片（輔導員評分、學員寫學習共用） ========== */
+function reviewCards(tasks, type, rubric, locked, lockedMsg) {
+  const T = type === '老師', N = T && !rubric.length;   /* 同學之間不打分數，只寫學習；N＝文字題，輔導員只寫回饋 */
+  const firstOpen = locked ? -1 : tasks.findIndex(x => !x.done);
+  return tasks.map((t, i) => `
+    <details class="task" ${i === firstOpen ? 'open' : ''}>
+      <summary><span>${esc(t.label)}</span>${t.done ? `<span class="badge b-green">${N ? '已回饋' : T ? `已評 ${esc(t.total)} 分` : '已寫學習'}</span>` : `<span class="badge ${locked ? '' : 'b-yellow'}">${N ? '待回饋' : T ? '待評分' : locked ? '沒有寫' : '還沒寫'}</span>`}</summary>
+      <div class="body">
+        ${t.text ? `<div class="answer pre">${rich(t.text)}</div>` : ''}
+        ${t.link ? `<p><a class="btn ghost" href="${safeUrl(t.link)}" target="_blank" rel="noopener">▶ 開啟影片</a></p>` : ''}
+        ${t.note ? `<p class="small muted pre">${esc(t.note)}</p>` : ''}
+        <form data-act="review" data-type="${type}" data-key="${esc(t.key)}" data-prefix="t${i}">
+          ${T ? scaleForm(rubric, t.scores, locked, 't' + i) : ''}
+          <label class="f" for="learn${type}${i}">${T ? '做得好的地方' : '看完之後，我學到了什麼？'}（必填）</label>
+          <textarea name="learn" id="learn${type}${i}" rows="${T ? 3 : 4}" ${locked ? 'disabled' : ''} placeholder="${T ? '具體寫出哪一段、哪個做法值得學習' : '例如：哪一段、哪個做法，我下次也想試試看'}">${esc(t.learn)}</textarea>
+          ${T ? `<label class="f" for="improve${i}">覺得可以更好的地方（必填）</label>
+          <textarea name="improve" id="improve${i}" rows="3" placeholder="具體建議可以怎麼調整">${esc(t.improve)}</textarea>` : ''}
+          ${locked ? (lockedMsg ? `<p class="small muted">${esc(lockedMsg)}</p>` : '') : `<button class="btn wide">${N ? (t.done ? '更新回饋' : '送出回饋') : T ? (t.done ? '更新評分' : '送出評分') : (t.done ? '更新學習' : '送出學習')}</button>`}
+        </form>
+      </div>
+    </details>`).join('');
+}
+
+/* ========== 作業頁（學員／輔導員） ========== */
+async function viewAsg(id) {
+  const d = await call('getAssignment', id);
+  S.cur = d;
+  const a = d.a, u = d.user, tx = isText(a);
+  const more = (title, body, open) => `<details class="more" ${open ? 'open' : ''}><summary>${title}</summary><div class="in">${body}</div></details>`;
+  const left = (d.teacherTasks || []).filter(t => !t.done).length;
+  let html = `<div class="task-page">
+    ${u.student ? asgNow(d) : ''}
+    ${d.teacherTasks && !u.student ? (left ? nowBar(true, `現在要做：${tx ? '寫回饋' : '評分'}，還有 ${left} 件`, `${esc(a.revDueText)} 截止`) : nowBar(false, tx ? '✓ 都寫完了' : '✓ 都評完了', d.phase === '已結束' ? '' : `${esc(a.revDueText)} 前都可以修改`)) : ''}
+    <div class="card">
+      <button class="linkbtn" onclick="go('home')">← 回首頁</button>
+      <div class="asg-top">
+        <div><h1 style="margin:8px 0">${esc(a.title)}</h1><div class="pre">${rich(a.desc) || '<span class="muted">（沒有說明）</span>'}</div></div>
+        ${asgFlower(a.flower, !u.student || !!d.mySub)}
+      </div>
+      ${more(tx ? '期限' : '期限和評分標準', `
+        <div class="kv"><span class="muted">繳交期限</span><b>${esc(a.subDueText)}</b></div>
+        <div class="kv"><span class="muted">${due2(a)}</span><b>${esc(a.revDueText)}</b></div>
+        ${tx ? '' : `<div class="kv"><span class="muted">觀摩</span><b>每人看 ${esc(a.n)} 位同學的作品，寫下學習</b></div>
+        <div class="kv"><span class="muted">滿分</span><b>${esc(a.maxTotal)} 分</b></div>
+        ${a.rubric.map(r => `<div class="rubric-li"><div class="row between"><b>${esc(r.name)}</b><span class="small">${esc(r.max)} 分</span></div>${r.low || r.high ? `<div class="small muted">${esc(r.low)} ↔ ${esc(r.high)}</div>` : ''}</div>`).join('')}`}`)}
+    </div>`;
+
+  /* 輔導員：負責評分的作品 */
+  if (d.teacherTasks) {
+    const done = d.teacherTasks.length - left;
+    html += `<div class="card">
+      <div class="row between"><h2 style="margin:0">${tx ? '輔導員回饋' : '輔導員評分'}：分配給你的作品</h2><span class="muted small">已完成 ${done} / ${d.teacherTasks.length}</span></div>
+      <div class="progress" style="margin:10px 0 14px"><div style="width:${Math.round(done / d.teacherTasks.length * 100)}%"></div></div>
+      ${reviewCards(d.teacherTasks, '老師', a.rubric, false)}
+    </div>`;
+  }
+
+  /* 學員：現在要做的事放最上面，做完的收起來 */
+  if (u.student) {
+    const s = d.mySub;
+    if (d.phase === '繳交中') {
+      const form = `<form data-act="submit">
+          ${tx ? `<div class="st">寫下你的回答</div>
+          <textarea name="link" rows="8" maxlength="3000" aria-label="你的回答" placeholder="在這裡打字" required>${s ? esc(s.text) : ''}</textarea>
+          <p class="small muted" style="margin:6px 0 0" id="ansN">${s ? s.text.length : 0} / 3000 字</p>` : `<div class="st"><i>1</i>貼上影片連結</div>
+          <input type="url" name="link" aria-label="影片連結" placeholder="https://youtu.be/..." value="${s ? esc(s.link) : ''}" required>
+          <p class="small muted" style="margin:6px 0 0">YouTube 請設成「不公開」。設成「私人」，同學會看不到。</p>`}
+          ${tx ? '' : `<div class="st"><i>2</i>幫自己打分數</div>
+          ${scaleForm(a.rubric, s ? s.self : null, false, 's')}
+          ${more('補充說明（選填）', `<textarea name="note" rows="2" aria-label="補充說明">${s ? esc(s.note) : ''}</textarea>`, s && s.note)}`}
+          <button class="btn wide">${s ? '更新繳交' : '送出繳交'}</button>
+        </form>`;
+      html += `<div class="card">${s ? more('修改我交的作業', form) : form}</div>`;
+    }
+
+    if (d.result) html += resultHtml(d);
+
+    if (!tx && d.phase !== '繳交中' && d.tasks && (s || d.tasks.length)) {
+      const done = d.tasks.filter(t => t.done).length, ended = d.phase === '已結束';
+      const cards = reviewCards(d.tasks, '同儕', a.rubric, ended) || '<p class="muted">這次沒有分配到同學的作品（繳交人數太少）。</p>';
+      html += `<div class="card">${ended || (d.tasks.length && done === d.tasks.length)
+        ? more(ended ? '我寫的學習' : '修改我寫的學習', cards)
+        : `<div class="row between"><h2 style="margin:0">看同學的作品，寫下學習</h2><span class="muted small">已完成 ${done} / ${d.tasks.length}</span></div>
+          <div class="progress" style="margin:10px 0 14px"><div style="width:${d.tasks.length ? Math.round(done / d.tasks.length * 100) : 0}%"></div></div>${cards}`}</div>`;
+    }
+
+    if (d.phase !== '繳交中' && s) {
+      html += `<div class="card">${more('我交的作業', `
+          <p class="small muted" style="margin:0">${esc(s.time)} 繳交</p>
+          ${s.text ? `<div class="answer pre" style="margin:8px 0 0">${rich(s.text)}</div>` : `<a href="${safeUrl(s.link)}" target="_blank" rel="noopener" style="word-break:break-all">${esc(s.link)}</a>`}
+          ${s.note ? `<div class="small muted pre" style="margin-top:4px">${esc(s.note)}</div>` : ''}
+          ${s.self ? `<div class="row" style="margin-top:8px"><span class="small muted">自評：</span>${a.rubric.map((x, i) => `<span class="badge">${esc(x.name)} ${esc(s.self[i])}</span>`).join('')}<b class="small">共 ${sum(s.self)} 分</b></div>` : ''}`)}</div>`;
+    }
+  }
+  app().innerHTML = html + '</div>';
+  const ta = $('textarea[name=link]');
+  if (ta) ta.oninput = () => { $('#ansN').textContent = ta.value.length + ' / 3000 字'; };
+}
+
+function resultHtml(d) {
+  const a = d.a, r = d.result, fit = l => l && l.length === a.rubric.length ? l : null;   /* 向度是後來才補的，舊的分數就對不上，不比較 */
+  const self = fit(d.mySub.self), t = r.teacher && r.teacher !== 'pending' ? r.teacher : null, ts = t ? fit(t.scores) : null;
+  const many = t && t.done > 1, tName = many ? '輔導員平均' : '輔導員';   /* 一份作品可能有好幾位輔導員看 */
+  let gap = '';
+  if (self && ts) {
+    const r1 = x => Math.round(x * 10) / 10, diffs = ts.map((v, i) => r1(Number(v) - Number(self[i]))), tot = r1(t.total - r.selfTotal);
+    const big = Math.max(...diffs.map(Math.abs)), hi = diffs.findIndex(v => big > 0 && Math.abs(v) === big);
+    const col = v => v > 0 ? 'var(--ok)' : v < 0 ? 'var(--accent-ink)' : 'var(--muted)', sign = v => (v > 0 ? '+' : '') + v;
+    gap = `<div class="tablewrap" style="margin-top:12px"><table>
+      <tr><th>向度</th><th class="num">自評</th><th class="num">${tName}</th><th class="num">差距</th></tr>
+      ${a.rubric.map((x, i) => `<tr class="${i === hi ? 'hl' : ''}"><td>${esc(x.name)} ${i === hi ? '<span class="badge b-red">落差最大</span>' : ''}</td>
+        <td class="num">${fmtNum(self[i])}</td><td class="num">${fmtNum(ts[i])}</td>
+        <td class="num" style="font-weight:700;color:${col(diffs[i])}">${sign(diffs[i])}</td></tr>`).join('')}
+      <tr style="font-weight:800"><td>總分</td><td class="num">${fmtNum(r.selfTotal)}</td><td class="num">${fmtNum(t.total)}</td>
+        <td class="num" style="color:${col(tot)}">${sign(tot)}</td></tr>
+    </table></div>
+    <p class="small muted">差距＝輔導員－自評。正數代表輔導員給得比你自己高；負數代表你給自己比較高。</p>`;
+  }
+  const revs = r.reviews.map(v => `
+    <div class="item">
+      <b>同學 ${v.n} 跟你學到</b><div class="pre">${esc(v.learn)}</div>
+      ${v.improve ? `<div class="small" style="margin-top:6px"><b>可以更好的地方</b></div><div class="pre">${esc(v.improve)}</div>` : ''}
+      <form data-act="rate" data-id="${esc(v.id)}" style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
+        <textarea name="reply" rows="2" aria-label="回覆這位同學" placeholder="回覆這位同學（選填）">${esc(v.reply)}</textarea>
+        <div class="row between" style="margin-top:6px">
+          <button class="btn sm">送出回覆</button>
+          ${v.reported ? '<span class="small muted">已檢舉，講師會處理</span>' : `<button type="button" class="linkbtn" onclick="reportReview('${esc(v.id)}')">檢舉這則內容</button>`}
+        </div>
+      </form>
+    </div>`).join('');
+  const back = t ? `<div class="card"><h2>輔導員的回饋</h2>
+        ${ts && !gap ? `<div class="row" style="margin:8px 0">${a.rubric.map((x, i) => `<span class="badge">${esc(x.name)}：${esc(ts[i])}</span>`).join('')}</div>` : ''}
+        ${t.list.map((x, i) => `<div class="${t.list.length > 1 ? 'item' : ''}">${t.list.length > 1 ? `<div class="small muted">第 ${i + 1} 位輔導員</div>` : ''}
+        <div class="small"><b>做得好的地方</b></div><div class="pre">${esc(x.learn)}</div>
+        <div class="small" style="margin-top:6px"><b>可以更好的地方</b></div><div class="pre">${esc(x.improve)}</div></div>`).join('')}
+        ${t.done < t.need ? `<p class="small muted">還有 ${t.need - t.done} 位輔導員還沒寫完${isText(a) ? '' : '，寫完後平均分數會再更新'}。</p>` : ''}</div>` : '';
+  const learnt = `<div class="card"><h2>同學跟你學到什麼（${r.reviews.length}）</h2>${revs || '<p class="muted">這次沒有收到同學寫的學習。</p>'}</div>`;
+  if (isText(a)) return back + (r.reviews.length ? learnt : '');   /* 文字題沒有分數 */
+  return `
+    <div class="card">
+      <div class="row between">
+        <h2 style="margin:0">我的成績</h2>
+        <div class="row" style="gap:24px">
+          <div class="center"><div class="bigscore" style="color:var(--self)">${fmtNum(r.selfTotal)}</div><div class="small muted">自評</div></div>
+          ${t ? `<div class="center"><div class="bigscore">${fmtNum(t.total)}</div><div class="small muted">${many ? `輔導員平均（${t.done} 位）` : '輔導員'}</div></div>` : ''}
+        </div>
+      </div>
+      <p class="small muted">滿分 ${esc(a.maxTotal)} 分${r.teacher === 'pending' ? '。輔導員還在評分中，評完就能和自評比較。' : ''}</p>
+      ${self || ts ? radar(a.rubric, self, ts) : ''}
+      ${gap}
+    </div>
+    ${back}
+    ${learnt}`;
+}
+
+async function reportReview(id) {
+  const reason = prompt('檢舉原因（講師會看到）：例如內容有人身攻擊、和作品無關…');
+  if (!reason) return;
+  try { await call('reportReview', id, reason); toast('已送出檢舉。'); render(true); } catch (e) { toast(e.message, true); }
+}
+
+/* 表單送出（事件委派） */
+document.addEventListener('submit', e => {
+  const f = e.target;
+  const act = f.dataset.act;
+  if (!act) return;
+  e.preventDefault();
+  const d = S.cur;
+  const btn = f.querySelector('button:not([type=button])');
+  if (act === 'submit') {
+    const self = readScores(f, d.a.rubric, 's');
+    if (!self) return;
+    const first = !d.mySub;
+    busy(btn, async () => {
+      await call('submitWork', d.a.id, f.link.value.trim(), f.note ? f.note.value : '', self);
+      await render(true);
+      const fl = Field.info(d.a.flower);
+      if (first) S.fresh = d.a.id;
+      if (first) celebrate(fl ? Field.pic(d.a.flower) : Field.seed, fl ? fl.n + '開了！' : '交出作品了！', `${fl ? `你獲得了「${fl.w}」的能力。` : ''}${isText(d.a) ? (d.a.showTeacher ? `${d.a.revDueText} 就能看到輔導員的回饋。` : '') : `繳交期限（${d.a.subDueText}）一到，系統會分配同學的作品給你看，寫下學習就有積分。`}`, 10);
+      else toast('已更新繳交內容');
+    });
+  } else if (act === 'review') {
+    const T = f.dataset.type === '老師';
+    const scores = T ? readScores(f, d.a.rubric, f.dataset.prefix) : [];
+    if (!scores) return;
+    const wasDone = (T ? d.teacherTasks : d.tasks || []).find(t => t.key === f.dataset.key);
+    const isNew = wasDone && !wasDone.done;
+    busy(btn, async () => {
+      const r = await call('submitReview', d.a.id, f.dataset.type, f.dataset.key, scores, f.learn.value, T ? f.improve.value : '');
+      await render(true);
+      const nd = S.cur;
+      if (!T && isNew && nd.tasks && nd.tasks.length && nd.tasks.every(t => t.done)) {
+        celebrate(Field.info(nd.a.flower) ? Field.pic(nd.a.flower) : Field.seed, '學習都寫完了！', `你寫了 ${nd.tasks.length} 則學習。觀摩期限（${nd.a.revDueText}）結束後，就能看到${nd.a.showTeacher ? '輔導員的回饋，還有' : ''}同學跟你學到什麼。`, 5);
+      } else {
+        toast(T ? (isText(d.a) ? '已送出回饋' : `已送出，${r.total} 分`) : isNew ? '已送出・綻放積分 +5' : '已更新學習');
+      }
+    });
+  } else if (act === 'rate') {
+    busy(btn, async () => { await call('replyReview', f.dataset.id, f.reply.value); toast('已送出回覆'); });
+  }
+});
+
+/* ========== 講師：刪除題目 ========== */
+function askDelete(id) {
+  const x = (S.topics || []).find(t => t.id === id);
+  if (!x) return;
+  const back = document.activeElement;
+  const box = document.createElement('div');
+  box.className = 'celebrate';
+  box.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="delT" aria-describedby="delD">
+    <h2 id="delT" style="margin-top:0">刪除「${esc(x.title)}」？</h2>
+    <div id="delD">
+      <p class="muted" style="margin:0 0 10px">${x.flower ? esc(x.flower) + '・' : ''}繳交期限 ${esc(x.subDueText)}</p>
+      <p style="margin:0 0 10px;padding:10px 12px;border-radius:10px;font-weight:700;${x.subCount ? 'background:var(--bad-soft);color:var(--bad)' : 'background:var(--bg)'}">${x.subCount ? `已經有 ${x.subCount} 份繳交` : '還沒有人繳交'}</p>
+      <p class="small muted">刪除後，學員和輔導員都看不到這一題，成績總表也不會列出。</p>
+    </div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn ghost" data-no style="flex:1">取消</button><button type="button" class="btn danger" data-yes style="flex:1">確定刪除</button></div></div>`;
+  const close = () => { box.remove(); document.removeEventListener('keydown', key); if (back && document.body.contains(back)) back.focus(); };
+  const no = $('[data-no]', box), yes = $('[data-yes]', box);
+  const key = e => {
+    if (yes.disabled) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === no ? yes : no).focus(); }
+  };
+  document.addEventListener('keydown', key);
+  no.onclick = close;
+  box.addEventListener('click', e => { if (e.target === box && !yes.disabled) close(); });
+  yes.onclick = () => {
+    no.disabled = true;
+    busy(yes, async () => {
+      try { await call('deleteAssignment', x.id, x.subCount); toast('已刪除「' + x.title + '」'); }
+      finally { close(); render(true); }
+    });
+  };
+  document.body.appendChild(box);
+  no.focus();
+}
+
+/* ========== 講師：出題目／編輯 ========== */
+const DEFAULT_RUBRIC = [
+  { name: '主題與內容是否吸引人？', max: 5, low: '平淡', high: '很吸引人' },
+  { name: '結構是否清楚好懂？', max: 5, low: '跟不上', high: '很清楚' },
+  { name: '口語表達與節奏', max: 5, low: '需要加強', high: '自然流暢' },
+  { name: '肢體、眼神與台風', max: 5, low: '緊張拘謹', high: '自信大方' },
+  { name: '情感與感染力', max: 5, low: '感覺不到', high: '很打動人' },
+  { name: '整體表現', max: 5, low: '還要努力', high: '非常精彩' }
+];
+
+async function viewEdit(id) {
+  /* 有按「編輯」卻沒有編號：不要當成新題目 */
+  if (id !== undefined && id !== null && !String(id).trim()) throw new Error('這一題在試算表「作業」裡沒有 id，所以不能編輯。請重新整理首頁；如果還是不行，請到試算表幫它填一個不重複的 id。');
+  const got = await call('getAsgForEdit', id || '');
+  const v = id ? got : Object.assign({ title: '', desc: '', open: '', subDue: '', revDue: '', n: 5, rubric: DEFAULT_RUBRIC, showTeacher: true, allocated: false, flower: '', kind: '影片' }, got);
+  const allUsed = Field.names.every(n => v.usedFlowers[n]);   /* 十種都用過了，才開放重複選 */
+  let flower = v.flower || '';
+  let kind = v.kind || '影片';
+  const empty = !(v.rubric || []).length, noRub = empty && kind === '影片';   /* 沒有評分向度的舊影片題：先帶入預設的，讓它存得了 */
+  if (empty) v.rubric = DEFAULT_RUBRIC;   /* 文字題用不到；改成影片題時才會出現 */
+  if (!v.n) v.n = 5;
+  const lock = v.allocated, rubLock = lock && !noRub;
+  app().innerHTML = `<div class="task-page">
+    <div class="card">
+      <button class="linkbtn" onclick="go('home')">← 回首頁</button>
+      <h1 style="margin-top:8px">${id ? '編輯題目' : '出新題目'}</h1>
+      ${lock && kind === '影片' ? `<div class="item" style="background:var(--warn-soft);border-color:#fde68a">這個題目的作品已經分配出去，每人看幾份${rubLock ? '和評分向度' : ''}不能再修改；其他都可以調整。</div>` : ''}
+      ${noRub ? `<div class="item" style="background:var(--warn-soft);border-color:#fde68a">這一題原本沒有評分向度，已先帶入預設的 ${v.rubric.length} 項，可以在「其他設定」修改。</div>` : ''}
+      <form id="edForm">
+        <div class="st"><i>1</i>題目</div>
+        <input type="text" name="title" aria-label="題目標題" placeholder="標題，例如：電梯短講 3" value="${esc(v.title)}" required>
+        <textarea name="desc" rows="4" aria-label="題目說明" placeholder="說明：要做什麼、影片多長或寫幾個字（可以貼連結）" style="margin-top:8px">${esc(v.desc)}</textarea>
+        <label class="f" id="kindLabel">學員要交什麼？</label>
+        <div class="kind" id="kindBox" role="group" aria-labelledby="kindLabel">${[['影片', '▶ 影片連結'], ['文字', '✎ 文字回答']].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}" ${v.kindLock ? 'disabled' : ''}>${t}</button>`).join('')}</div>
+        ${v.kindLock ? '<p class="small muted" style="margin:6px 0 0">已經有學員繳交，不能再換。</p>' : ''}
+        <p class="small muted" id="kindNote" style="margin:6px 0 0"></p>
+
+        <div class="st"><i>2</i>時間</div>
+        <label class="f">開放時間<input type="datetime-local" name="open" value="${esc(v.open)}" style="margin-top:4px"></label>
+        <p class="small muted" style="margin:4px 0 12px">到這個時間，學員才看得到題目。不填就是馬上開放。</p>
+        <div class="two">
+          <label class="f">繳交期限<input type="datetime-local" name="subDue" value="${esc(v.subDue)}" required style="margin-top:4px"></label>
+          <label class="f"><span id="due2"></span><input type="datetime-local" name="revDue" value="${esc(v.revDue)}" required style="margin-top:4px"></label>
+        </div>
+
+        <div class="st" id="pickLabel"><i>3</i>選一種花</div>
+        <div class="pickf" id="pickf" role="group" aria-labelledby="pickLabel"></div>
+        <p class="small muted" id="pickNote" style="margin:8px 0 0"></p>
+
+        <details class="more" id="edMore"><summary>其他設定：每份作品 ${esc(v.tn)} 位輔導員看<span data-video>・每人看 ${esc(v.n)} 位同學・<span id="rubN">${(v.rubric || []).length}</span> 個評分向度</span></summary><div class="in">
+          <label class="f" for="tnIn">每份作品給幾位輔導員看？</label>
+          <input type="number" id="tnIn" name="tn" min="1" max="10" value="${esc(v.tn)}" required ${lock ? 'disabled' : ''} style="max-width:120px">
+          <p class="small muted" style="margin:6px 0 14px">${lock ? '作品已經分配給輔導員，不能再改。' : '輔導員人數不夠時，就是全部的輔導員都看。'}<span data-video>分數會取平均。</span></p>
+          <div data-video><label class="f">每位學員看幾位同學的作品？</label>
+          <input type="number" name="n" min="1" max="20" value="${esc(v.n)}" ${lock ? 'disabled' : ''} style="max-width:120px"></div>
+          <label class="row" style="margin-top:14px;font-size:14px"><input type="checkbox" name="showTeacher" ${v.showTeacher ? 'checked' : ''}> <span id="showT"></span></label>
+          <div data-video><label class="f" style="margin-top:18px">評分向度（自評和輔導員評分共用；每項滿分 2～10）</label>
+          <div class="rub-row small muted"><span>向度名稱</span><span>滿分</span><span>低分描述</span><span>高分描述</span><span></span></div>
+          <div id="rubBox"></div>
+          ${rubLock ? '' : '<button type="button" class="btn sm ghost" id="addRub">＋ 新增向度</button>'}</div>
+        </div></details>
+
+        <button class="btn wide">儲存題目</button>
+      </form>
+    </div></div>`;
+  const f = $('#edForm');
+  const drawPick = () => {
+    /* 只列出能選的花；用過的不顯示 */
+    const can = v.flowerLock ? [flower] : Field.names.filter(n => allUsed || n === flower || !v.usedFlowers[n]);
+    $('#pickf').innerHTML = can.map(n => `<button type="button" data-f="${n}" aria-pressed="${n === flower}" ${v.flowerLock ? 'disabled' : ''}>${Field.pic(n)}<b>${Field.info(n).w}</b><span>${n}</span></button>`).join('');
+    const o = Field.info(flower);
+    $('#pickNote').textContent = v.flowerLock ? '已經有學員拿到這種花，不能再換。' : o ? `參考題目：${o.q}` : allUsed ? '十種花都用過了，可以重複選。' : '點一種花，會看到參考題目。用過的花不會列出來。';
+  };
+  drawPick();
+  f.addEventListener('invalid', e => { if ($('#edMore').contains(e.target)) $('#edMore').open = true; }, true);
+  $('#pickf').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b || b.disabled) return; flower = b.dataset.f; drawPick(); $(`[data-f="${flower}"]`).focus(); });
+  const rubRow = r => `<div class="rub-row">
+      <input type="text" data-k="name" value="${esc(r.name)}" placeholder="例如：結構是否清楚？" ${rubLock ? 'disabled' : ''}>
+      <input type="number" data-k="max" min="2" max="10" value="${esc(r.max || 5)}" ${rubLock ? 'disabled' : ''}>
+      <input type="text" data-k="low" value="${esc(r.low)}" placeholder="1 分代表…" ${rubLock ? 'disabled' : ''}>
+      <input type="text" data-k="high" value="${esc(r.high)}" placeholder="滿分代表…" ${rubLock ? 'disabled' : ''}>
+      ${rubLock ? '<span></span>' : '<button type="button" class="btn sm ghost" data-del title="刪除">✕</button>'}</div>`;
+  const drawRub = l => { $('#rubBox').innerHTML = l.map(rubRow).join(''); $('#rubN').textContent = l.length; };
+  const readRub = () => [...document.querySelectorAll('#rubBox .rub-row')].map(row => {
+    const o = {}; row.querySelectorAll('[data-k]').forEach(i => { o[i.dataset.k] = i.value; }); return o;
+  }).filter(r => r.name.trim());
+  drawRub(v.rubric || []);
+  /* 評分向度和觀摩只有影片題需要；選文字時整個收起來，填過的內容還留著 */
+  const drawKind = () => {
+    const tx = kind === '文字';
+    f.querySelectorAll('[data-video]').forEach(x => { x.hidden = tx; });
+    $('#kindNote').textContent = tx ? '學員寫完就好：不用自評、不打分數，也不給同學看。輔導員會寫回饋。' : '';
+    $('#due2').textContent = tx ? '輔導員回饋期限（到期給學員看）' : '觀摩期限（到期公布成績）';
+    $('#showT').textContent = tx ? '期限到了，學員可以看到輔導員的回饋' : '觀摩結束後，學員可以看到輔導員給的分數和評語（才能和自評比較）';
+    f.n.disabled = tx || lock;
+  };
+  $('#kindBox').addEventListener('click', e => {
+    const b = e.target.closest('[data-kind]');
+    if (!b || b.disabled || b.dataset.kind === kind) return;
+    kind = b.dataset.kind;
+    $('#kindBox').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    drawKind();
+  });
+  drawKind();
+  if (!rubLock) {
+    $('#addRub').onclick = () => $('#rubBox').insertAdjacentHTML('beforeend', rubRow({ name: '', max: 5, low: '', high: '' }));
+    $('#rubBox').addEventListener('click', e => { if (e.target.hasAttribute('data-del')) e.target.parentElement.remove(); });
+  }
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const rubric = rubLock ? v.rubric : readRub();
+    if (!flower) { $('#pickf').scrollIntoView({ block: 'center' }); return toast('請幫這一題選一種花。', true); }
+    const data = { id: id || '', flower, kind, title: f.title.value, desc: f.desc.value, open: f.open.value, subDue: f.subDue.value, revDue: f.revDue.value,
+      n: lock || kind === '文字' ? v.n : f.n.value, tn: lock ? v.tn : f.tn.value, showTeacher: f.showTeacher.checked, rubric };
+    busy(f.querySelector('button:not([type=button])'), async () => { await call('saveAssignment', data); toast('已儲存'); go('home'); });
+  });
+}
+
+/* ========== 講師：結果 ========== */
+function work(x, linkText, openText) {
+  return x.text ? `<details><summary style="cursor:pointer;color:#bd5d20">${openText}</summary><div class="answer pre" style="margin:6px 0;min-width:240px;max-width:420px">${rich(x.text)}</div></details>`
+    : `<a href="${safeUrl(x.link)}" target="_blank" rel="noopener">${linkText}</a>`;
+}
+async function viewResults(id) {
+  const d = await call('getResults', id);
+  const a = d.a, tx = isText(a);
+  const missing = d.rows.filter(r => r.need > 0 && r.given < r.need);
+  app().innerHTML = `
+    <div class="card">
+      <button class="linkbtn" onclick="go('home')">← 回首頁</button>
+      <div class="row between" style="margin-top:8px">
+        <div class="row"><h1>${esc(a.title)}</h1>${phaseBadge(d.phase, a.kind)}</div>
+        <div class="row">
+          <button class="btn sm" id="exportBtn">匯出到試算表</button>
+          <button class="btn sm ghost" onclick="go('edit','${esc(a.id)}')">編輯</button>
+          <button class="btn sm ghost" onclick="render()">重新整理</button>
+        </div>
+      </div>
+      <p class="muted small">${d.phase === '未開放' ? `${esc(a.openText)} 開放・` : ''}繳交期限 ${esc(a.subDueText)}・${due2(a)} ${esc(a.revDueText)}・${tx ? '文字回答' : `每人看 ${esc(a.n)} 位同學・滿分 ${esc(a.maxTotal)}`}・${a.allocated ? '已自動分配' : '尚未分配（繳交期限到後自動分配）'}</p>
+      ${d.noTeacher ? '<div class="item" style="background:var(--warn-soft);border-color:#fde68a">分配時沒有任何「輔導員」身分的帳號，所以這次沒有分配給輔導員。</div>' : ''}
+      ${missing.length && d.phase === '觀摩中' ? `<div class="item" style="background:var(--warn-soft);border-color:#fde68a"><b>還沒寫完學習的學員（${missing.length} 人）：</b>${missing.map(r => `${esc(r.name)} ${r.given}/${r.need}`).join('、')}</div>` : ''}
+      ${d.teachers.length ? `<div class="row" style="margin:6px 0 12px"><span class="small muted">輔導員${tx ? '回饋' : '評分'}進度：</span>${d.teachers.map(t => `<span class="badge ${t.done >= t.need ? 'b-green' : 'b-yellow'}">${esc(t.name)} ${t.done}/${t.need}</span>`).join('')}</div>` : ''}
+      <div class="tablewrap res"><table>
+        <tr><th>姓名</th><th>繳交</th>${tx ? '<th>輔導員</th><th>輔導員回饋</th>' : '<th class="num">自評</th><th class="num">輔導員平均</th><th class="num">差距</th><th>各輔導員給分</th><th class="num">寫學習</th><th class="num">收到學習</th>'}</tr>
+        ${d.rows.map(r => `<tr>
+          <td>${esc(r.name)}${r.active ? '' : ' <span class="badge">已停用</span>'}<div class="small muted">${esc(r.account)}</div></td>
+          <td>${r.submitted ? `${work(r, '影片', '看回答')}<div class="small muted">${esc(r.subTime)}</div>
+            ${r.history.length > 1 ? `<details class="small"><summary class="muted" style="cursor:pointer">修改過 ${r.history.length - 1} 次</summary>
+              ${r.history.map(h => `<div>第 ${h.version} 版・${esc(h.time)}・${work(h, '連結', '看內容')}</div>`).join('')}</details>` : ''}`
+            : '<span class="badge">未繳交</span>'}</td>
+          ${tx ? `<td>${r.teachers.map(t => `<div>${esc(t.name)}</div>`).join('') || '<span class="muted">—</span>'}</td><td>${r.teachers.map(t => `<div>${t.done ? '<span class="badge b-green">已回饋</span>' : '<span class="badge b-yellow">還沒寫</span>'}</div>`).join('') || '<span class="muted">—</span>'}</td>` : `
+          <td class="num">${fmtNum(r.selfTotal)}</td>
+          <td class="num"><b>${fmtNum(r.teacherTotal)}</b></td>
+          <td class="num">${r.selfTotal === null || r.teacherTotal === null ? '—' : (r.teacherTotal > r.selfTotal ? '+' : '') + Math.round((r.teacherTotal - r.selfTotal) * 10) / 10}</td>
+          <td style="white-space:nowrap">${r.teachers.map(t => `<div>${esc(t.name)} ${t.done ? `<b>${fmtNum(t.total)}</b>` : '<span class="small muted">還沒評</span>'}</div>`).join('') || '<span class="muted">—</span>'}</td>
+          <td class="num" style="color:${r.given < r.need ? 'var(--warn)' : 'inherit'}">${r.need ? `${r.given}/${r.need}` : '—'}</td>
+          <td class="num">${r.submitted ? r.peerCount : '—'}</td>`}</tr>`).join('')}
+      </table></div>
+      ${tx ? '' : '<p class="small muted">輔導員平均只算已經評完的輔導員。差距＝輔導員平均－自評。寫學習＝已寫／應寫幾則。</p>'}
+    </div>
+    <div class="card">
+      <h2>${tx ? '輔導員的回饋' : '學習和評語'}（${d.reviews.length}）</h2>
+      <p class="muted small" ${tx ? 'hidden' : ''}>學員看到的同學學習是匿名的，只有講師看得到是誰寫的。被檢舉的排在最上面。</p>
+      <div class="tablewrap"><table>
+        <tr><th>誰寫的 → 對象</th><th>類型</th><th class="num">輔導員給分</th><th>學習／做得好的地方</th><th>可以更好</th><th>回覆／檢舉</th></tr>
+        ${d.reviews.map(v => `<tr class="${v.report ? 'hl' : ''}">
+          <td style="white-space:nowrap">${esc(v.reviewer)} → ${esc(v.owner)}<div class="small muted">${esc(v.time)}</div></td>
+          <td>${v.type === '老師' ? '<span class="badge b-blue">輔導員</span>' : '<span class="badge">同學</span>'}</td>
+          <td class="num">${v.total === null ? '—' : esc(v.total)}</td>
+          <td class="pre" style="min-width:160px">${esc(v.learn)}</td>
+          <td class="pre" style="min-width:160px">${esc(v.improve)}</td>
+          <td class="small">${v.reply ? '回覆：' + esc(v.reply) : ''}${v.report ? `<div style="color:var(--bad)"><b>檢舉：</b>${esc(v.report)}</div>` : ''}</td></tr>`).join('')}
+      </table></div>
+    </div>`;
+  $('#exportBtn').onclick = e => busy(e.target, async () => { const name = await call('exportResults', id); toast(`已匯出到工作表「${name}」`); });
+}
+
+/* ========== 講師：成績總表 ========== */
+async function viewGradebook() {
+  const g = await call('getGradebook');
+  /* 每題一塊、由上而下；題目再多也不會往右塞不下 */
+  const open = (label, inner) => `<details><summary style="cursor:pointer;color:#bd5d20">${label}</summary><div style="margin-top:6px">${inner}</div></details>`;
+  const none = '<span class="muted">—</span>';
+  const block = (a, i) => {
+    const tx = isText(a), done = g.rows.filter(r => r.cells[i].submitted).length;
+    const row = r => {
+      const c = r.cells[i];
+      const who = `<td>${esc(r.name)}${r.active ? '' : ' <span class="badge">已停用</span>'}<div class="small muted">${esc(r.account)}</div></td>`;
+      if (!c.submitted) return `<tr>${who}<td colspan="${tx ? 1 : 3}" class="muted small">未繳交</td></tr>`;
+      if (tx) return `<tr>${who}<td>${c.feedback ? open(c.tDone < c.tNeed ? `已回饋 ${c.tDone}/${c.tNeed} 位輔導員` : '已回饋', `<div class="pre">${esc(c.feedback)}</div>`) : '<span class="muted small">已繳交，輔導員還沒回饋</span>'}</td></tr>`;
+      const wrote = !c.need ? none : !c.given ? `0/${c.need}` : open(`${c.given}/${c.need}`, c.learned.map(l => `<div style="margin-bottom:8px"><b class="small">看${esc(l.owner)}的作品</b><div class="pre">${esc(l.text)}</div></div>`).join(''));
+      return `<tr>${who}<td class="num">${fmtNum(c.self)}</td><td class="num"><b>${fmtNum(c.teacher)}</b>${c.tDone && c.tDone < c.tNeed ? `<div class="small muted">${c.tDone}/${c.tNeed} 位</div>` : ''}</td><td class="gb-learn">${wrote}</td></tr>`;
+    };
+    return `<details class="card gb" open>
+      <summary><h2>${esc(a.title)}</h2><span class="small muted">${tx ? '文字' : `影片・滿分 ${esc(a.maxTotal)}`}・${esc(phaseName(a.phase, a.kind))}・已繳交 ${done}/${g.rows.length} 人</span></summary>
+      <table>
+        <tr><th class="gb-who">姓名</th>${tx ? '<th>輔導員回饋</th>' : '<th class="num gb-n">自評</th><th class="num gb-t">輔導員平均</th><th class="gb-learn">寫學習</th>'}</tr>
+        ${g.rows.map(row).join('')}
+      </table>
+      <p style="margin:12px 0 0"><button class="linkbtn" onclick="go('results','${esc(a.id)}')">看這一題的詳細結果 →</button></p>
+    </details>`;
+  };
+  app().innerHTML = `
+    <div class="card">
+      <div class="row between">
+        <h1>成績總表</h1>
+        <div class="row"><button class="btn sm" id="exportGb">匯出到試算表</button><button class="btn sm ghost" onclick="render()">重新整理</button></div>
+      </div>
+      <p class="muted small">每題一塊，點題目名稱可以收起來或打開。輔導員平均只算已經評完的輔導員。點「寫學習」的數字或「已回饋」可以看內容。</p>
+      ${g.asgs.length ? `<h3 style="margin:14px 0 8px">每個人交了幾題（共 ${g.asgs.length} 題）</h3>
+      <div class="row">${g.rows.map(r => `<span class="badge ${r.subCount === g.asgs.length ? 'b-green' : ''}">${esc(r.name)}${r.active ? '' : '（已停用）'} ${r.subCount}/${g.asgs.length}</span>`).join('')}</div>` : '<p class="muted">還沒有題目。</p>'}
+    </div>
+    ${g.asgs.map(block).join('')}`;
+  $('#exportGb').onclick = e => busy(e.target, async () => { const name = await call('exportGradebook'); toast(`已匯出到工作表「${name}」`); });
+}
+
+/* ========== 講師：帳號管理 ========== */
+async function viewUsers() {
+  const list = await call('listUsers');
+  app().innerHTML = `
+    <div class="card">
+      <h1>帳號管理</h1>
+      <h2 style="margin-top:12px">批次新增帳號</h2>
+      <p class="muted small">每行一位：<b>帳號,姓名,身分</b>。身分填 <b>學員</b>、<b>輔導員</b> 或 <b>講師</b>；沒填就是學員；同時有兩種身分用 / 分開，例如 <b>講師/輔導員</b>。帳號請用英文加數字，例如 fs01。系統產生的初始密碼只會顯示這一次，請複製下來發給大家。</p>
+      <textarea id="newUsers" rows="6" placeholder="fs01,王小明&#10;fs02,李小華,學員&#10;t01,陳小安,輔導員&#10;admin2,林助教,講師/輔導員"></textarea>
+      <div style="margin-top:8px"><button class="btn" id="createBtn">建立帳號</button></div>
+      <div id="pwOut" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>所有帳號（${list.length}）</h2>
+      <div class="tablewrap"><table>
+        <tr><th>帳號</th><th>姓名</th><th>身分</th><th>狀態</th><th></th></tr>
+        ${list.map(u => `<tr>
+          <td>${esc(u.account)}</td><td>${esc(u.name)}</td>
+          <td><select data-role="${esc(u.account)}" style="width:auto;padding:4px 8px">
+            ${['學員', '輔導員', '講師', '講師/輔導員'].map(r => `<option ${u.roles.join('/') === r ? 'selected' : ''}>${r}</option>`).join('')}
+            ${['學員', '輔導員', '講師', '講師/輔導員'].indexOf(u.roles.join('/')) < 0 ? `<option selected>${esc((u.roles||[]).join("/"))}</option>` : ''}
+          </select></td>
+          <td>${u.active ? '<span class="badge b-green">啟用</span>' : '<span class="badge">停用</span>'}${u.hasPw ? '' : ' <span class="badge b-yellow">未設密碼</span>'}</td>
+          <td class="row" style="justify-content:flex-end">
+            <button class="btn sm ghost" data-reset="${esc(u.account)}">重設密碼</button>
+            <button class="btn sm ghost" data-toggle="${esc(u.account)}" data-on="${u.active ? 0 : 1}">${u.active ? '停用' : '啟用'}</button>
+          </td></tr>`).join('')}
+      </table></div>
+      <p class="small muted">輔導員評分會分配給「繳交期限到的那一刻」所有啟用中的輔導員。</p>
+    </div>`;
+  const showPw = (rows, extra) => {
+    const txt = rows.map(r => `${r.name}（${r.roles}）\t帳號：${r.account}\t密碼：${r.password}`).join('\n');
+    $('#pwOut').innerHTML = `${rows.length ? `<div class="pwbox">${esc(txt)}</div>
+      <div class="row" style="margin-top:6px"><button class="btn sm ghost" id="copyPw">複製</button><span class="small muted">離開這頁後就看不到密碼了</span></div>` : ''}
+      ${extra || ''}`;
+    const cp = $('#copyPw');
+    if (cp) cp.onclick = () => { navigator.clipboard.writeText(txt).then(() => toast('已複製'), () => toast('請手動選取複製', true)); };
+  };
+  $('#createBtn').onclick = e => busy(e.target, async () => {
+    const r = await call('createUsers', $('#newUsers').value);
+    const skipped = r.skipped.length ? `<div class="item" style="background:var(--warn-soft);margin-top:8px"><b>略過：</b><br>${r.skipped.map(esc).join('<br>')}</div>` : '';
+    await viewUsers();
+    showPw(r.created, skipped);
+    toast(`已建立 ${r.created.length} 個帳號`);
+  });
+  app().querySelectorAll('[data-role]').forEach(s => s.onchange = async () => {
+    try { await call('setRole', s.dataset.role, s.value); toast('身分已更新'); } catch (e) { toast(e.message, true); viewUsers(); }
+  });
+  app().querySelectorAll('[data-reset]').forEach(b => b.onclick = () => {
+    if (!confirm(`要重設 ${b.dataset.reset} 的密碼嗎？舊密碼會失效。`)) return;
+    busy(b, async () => { const r = await call('resetPassword', b.dataset.reset); showPw([r]); window.scrollTo(0, 0); });
+  });
+  app().querySelectorAll('[data-toggle]').forEach(b => b.onclick = () =>
+    busy(b, async () => { await call('setActive', b.dataset.toggle, b.dataset.on === '1'); await viewUsers(); }));
+}
+
+/* ========== 帳號設定 ========== */
+function viewAccount() {
+  app().innerHTML = `
+    <div class="card login" style="margin-top:20px">
+      <h1>帳號設定</h1>
+      <p class="muted">${esc(S.user.name)}（${esc(S.user.account)}・${esc(S.user.roles.join('/'))}）</p>
+      <form id="pwForm">
+        <label class="f">目前的密碼</label><input type="password" name="old" autocomplete="current-password" required>
+        <label class="f">新密碼（至少 6 個字元）</label><input type="password" name="nw" autocomplete="new-password" required>
+        <label class="f">再輸入一次新密碼</label><input type="password" name="nw2" autocomplete="new-password" required>
+        <div style="margin-top:14px"><button class="btn">更改密碼</button></div>
+      </form>
+    </div>`;
+  $('#pwForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    if (f.nw.value !== f.nw2.value) return toast('兩次輸入的新密碼不一樣。', true);
+    busy(f.querySelector('button'), async () => { await call('changePassword', f.old.value, f.nw.value); toast('密碼已更改'); f.reset(); });
+  });
+}
+
+render();
+</script>
+</body>
+</html>
