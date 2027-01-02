@@ -145,6 +145,7 @@
   .btn.magic { font-size: 18px; padding: 12px 26px; border: 2px solid #fff; }
   .loginfield { position: fixed; inset: 0; height: auto; border-radius: 0; margin: 0; z-index: 0; }
   .card.login { position: relative; z-index: 1; }
+  .credit { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; color: var(--muted); text-align: center; }
   /* 學員首頁：分成「現在要做／可以看了／先等一下／沒有交」四區 */
   .tg { margin: 0 0 20px; }
   .tg > h2 { display: flex; align-items: center; gap: 9px; font-size: 20px; margin: 0 0 10px; }
@@ -361,6 +362,7 @@ function viewLogin() {
         <div style="margin-top:16px"><button class="btn" style="width:100%">登入</button></div>
       </form>
       <p class="muted small" style="margin-top:14px">帳號由講師建立；沒有帳號或忘記密碼，請聯絡講師。</p>
+      <p class="credit">本系統的構想與互評流程，<br>參考自台大簡報課的 CoGrade。<br>感謝葉丙成老師與助教張新力<br>同意我們參考。</p>
     </div>`;
   Field.mount($('#loginField'), [], { full: true });
   $('#loginForm').addEventListener('submit', e => {
